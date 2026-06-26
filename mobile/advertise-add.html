@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>ثبت آگهی جدید · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="m-app" id="mApp">
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="history.length>1?history.back():location.href='advertises.html'"><i data-lucide="arrow-right"></i></button>
+    <div class="m-title"><div class="t">ثبت آگهی جدید</div><div class="s" id="mAddCtx"></div></div>
+  </header>
+
+  <div class="m-form-scroll">
+    <div class="form-shell">
+      <div class="form-header" id="formHeader"></div>
+      <div class="form-tabs-wrap">
+        <div class="form-tabs" id="formTabs"></div>
+        <div id="formPanels"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-savebar">
+    <div class="pct"><span class="pt">تکمیل</span><span class="pv" id="cbPct">۰٪</span></div>
+    <div class="track"><div class="fill" id="cbFill" style="width:0%"></div></div>
+    <button class="btn btn-primary" onclick="saveForm()"><i data-lucide="check"></i>ثبت آگهی</button>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const q=new URLSearchParams(location.search);
+    const type=q.get('type')||'فروش', use=q.get('use')||'مسکونی', pt=q.get('pt')||'آپارتمان';
+    window.FORM_MODE='new';
+    window.FORM_CONTEXT={ title:'', code:'', type, use, pt, status:'در انتظار انتشار' };
+    window.FORM_DATA={};
+    document.addEventListener('DOMContentLoaded',()=>{ document.getElementById('mAddCtx').textContent=`${type} / ${use} / ${pt}`; });
+  })();
+</script>
+<script src="../assets/dashboard.js"></script>
+<script src="../assets/advertise-form.js"></script>
+</body>
+</html>

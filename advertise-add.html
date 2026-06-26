@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ثبت آگهی جدید · پنل داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+      <div class="form-shell">
+        <div class="form-header" id="formHeader"></div>
+        <div class="form-tabs-wrap">
+          <div class="form-tabs" id="formTabs"></div>
+          <div id="formPanels"></div>
+        </div>
+        <div class="completion-bar">
+          <div class="cb-info">
+            <div class="cb-t">میزان تکمیل بودن اطلاعات</div>
+            <div class="cb-s">برای افزایش بازدید آگهی، پیشنهاد می‌شود همه فیلدها تکمیل شوند.</div>
+          </div>
+          <div class="cb-track"><div class="cb-fill" id="cbFill" style="width:0%"></div></div>
+          <div class="cb-pct" id="cbPct">۰٪</div>
+          <button class="btn btn-lg" style="background:#fff;color:var(--primary)" onclick="saveForm()"><i data-lucide="check"></i>ثبت آگهی</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · ثبت آگهی جدید</div>
+
+<script>
+  (function(){
+    const q = new URLSearchParams(location.search);
+    const type = q.get('type')||'فروش', use = q.get('use')||'مسکونی', pt = q.get('pt')||'آپارتمان';
+    window.DASHBOARD_PAGE = { active:'6-1', breadcrumb:['مدیریت آگهی‌ها','ثبت آگهی جدید', `${type} / ${use} / ${pt}`] };
+    window.FORM_MODE = 'new';
+    window.FORM_CONTEXT = { title:'', code:'', type, use, pt, status:'در انتظار انتشار' };
+    window.FORM_DATA = {};
+  })();
+</script>
+<script src="assets/dashboard.js"></script>
+<script src="assets/advertise-form.js"></script>
+</body>
+</html>

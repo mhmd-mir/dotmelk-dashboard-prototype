@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>مدیریت آگهی‌ها · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="m-app" id="mApp">
+
+  <!-- App bar -->
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)" aria-label="منو"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">مدیریت آگهی‌ها</div><div class="s">همه آگهی‌ها</div></div>
+    <button class="m-iconbtn" data-toast="اعلان جدیدی ندارید"><i data-lucide="bell"></i></button>
+  </header>
+
+  <!-- Search + filter -->
+  <div class="m-subbar">
+    <div class="m-search">
+      <i data-lucide="search" class="si"></i>
+      <input id="mSearchInput" placeholder="جستجو در عنوان یا کد…"/>
+    </div>
+    <button class="m-fbtn" id="mFilterBtn" onclick="mFilterOpen()">
+      <i data-lucide="sliders-horizontal"></i>فیلتر<span class="count" id="mFCount">0</span>
+    </button>
+  </div>
+
+  <!-- Active chips -->
+  <div class="m-chips" id="mChips"></div>
+
+  <!-- Result bar -->
+  <div class="m-resultbar">
+    <span class="rc" id="mCount"></span>
+    <button class="m-sortbtn" onclick="mSortOpen()"><i data-lucide="arrow-up-down"></i>مرتب‌سازی</button>
+  </div>
+
+  <!-- Cards -->
+  <div class="m-scroll"><div id="mList"></div></div>
+
+  <!-- FAB -->
+  <button class="m-fab" onclick="mAddOpen()"><i data-lucide="plus"></i>ثبت آگهی</button>
+
+  <!-- Bottom nav -->
+  <nav class="m-bottomnav">
+    <a class="active" href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <!-- Drawer -->
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Filter (full screen) -->
+  <section class="m-filter" id="mFilter">
+    <div class="m-filter-head">
+      <button class="x" onclick="mFilterClose()"><i data-lucide="x"></i></button>
+      <h3>فیلتر آگهی‌ها</h3>
+      <button class="clr" onclick="mClearAll()"><i data-lucide="eraser"></i>حذف</button>
+    </div>
+    <div class="m-filter-search">
+      <i data-lucide="search" class="si"></i>
+      <input placeholder="جستجوی بین فیلترها…" oninput="mFilterSearch(this.value)"/>
+    </div>
+    <div class="m-filter-body" id="mFilterBody"></div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mFilterClose()">انصراف</button>
+      <button class="btn btn-primary" onclick="mApplyFilter()"><i data-lucide="check"></i>اعمال فیلتر</button>
+    </div>
+  </section>
+
+  <!-- Sheets -->
+  <div class="m-sheet-wrap" id="mSort"><div class="m-sheet-ov" onclick="mSheet('mSort',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3>مرتب‌سازی</h3><button class="x" onclick="mSheet('mSort',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body" id="mSortBody"></div></div></div>
+
+  <div class="m-sheet-wrap" id="mAction"><div class="m-sheet-ov" onclick="mSheet('mAction',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3 id="mActionTitle" style="font-size:13px;font-weight:700">عملیات</h3><button class="x" onclick="mSheet('mAction',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body">
+        <div class="m-opt" onclick="mActDo('view')"><i data-lucide="eye"></i>مشاهده جزئیات</div>
+        <div class="m-opt" onclick="mActDo('edit')"><i data-lucide="pencil"></i>ویرایش آگهی</div>
+        <div class="m-opt" onclick="mActDo('status')"><i data-lucide="refresh-cw"></i>تغییر وضعیت</div>
+        <div class="m-opt" onclick="mActDo('ladder')"><i data-lucide="trending-up"></i>نردبان آگهی</div>
+        <div class="m-opt danger" onclick="mActDo('delete')"><i data-lucide="trash-2"></i>حذف آگهی</div>
+      </div></div></div>
+
+  <div class="m-sheet-wrap" id="mStatus"><div class="m-sheet-ov" onclick="mSheet('mStatus',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3>انتخاب وضعیت</h3><button class="x" onclick="mSheet('mStatus',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body" id="mStatusBody"></div></div></div>
+
+  <div class="m-sheet-wrap" id="mTree"><div class="m-sheet-ov" onclick="mSheet('mTree',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3>ثبت آگهی جدید</h3><button class="x" onclick="mSheet('mTree',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body" id="mTreeBody"></div></div></div>
+
+</div>
+
+<script src="../assets/dashboard.js?v=2"></script>
+<script src="../assets/advertises.js?v=2"></script>
+<script src="assets/m-advertises.js?v=2"></script>
+</body>
+</html>

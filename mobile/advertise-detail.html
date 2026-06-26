@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>جزئیات آگهی · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="m-app" id="mApp">
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="history.length>1?history.back():location.href='advertises.html'"><i data-lucide="arrow-right"></i></button>
+    <div class="m-title"><div class="t">جزئیات آگهی</div><div class="s" id="mFormCode">DM-24891</div></div>
+    <button class="m-iconbtn" data-toast="اشتراک‌گذاری آگهی"><i data-lucide="share-2"></i></button>
+  </header>
+
+  <div class="m-form-scroll">
+    <div class="form-shell">
+      <div class="form-header" id="formHeader"></div>
+      <div class="form-tabs-wrap">
+        <div class="form-tabs" id="formTabs"></div>
+        <div id="formPanels"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-savebar">
+    <div class="pct"><span class="pt">تکمیل</span><span class="pv" id="cbPct">۰٪</span></div>
+    <div class="track"><div class="fill" id="cbFill" style="width:0%"></div></div>
+    <button class="btn btn-primary" onclick="saveForm()"><i data-lucide="save"></i>ذخیره</button>
+  </div>
+</div>
+
+<script>
+  window.FORM_MODE='edit';
+  window.FORM_CONTEXT={ title:'فروش آپارتمان ۱۳۵ متری نوساز · سعادت‌آباد', code:'DM-24891', type:'فروش', use:'مسکونی', pt:'آپارتمان', status:'منتشر شده عمومی' };
+  window.FORM_DATA={
+    title:'فروش آپارتمان ۱۳۵ متری نوساز · سعادت‌آباد',
+    description:'آپارتمان نوساز با موقعیت عالی، نورگیر، دو کله، کابینت ام‌دی‌اف و سیستم گرمایش از کف. تحویل فوری.',
+    province:'تهران', town:'تهران', city:'تهران', area:'منطقه ۲', sector:'سعادت‌آباد',
+    full_adress:'سعادت‌آباد، بلوار دریا، خیابان مطهری، پلاک ۱۲', location:'35.7872, 51.3722',
+    area_building:135, number_rooms:3, parking_capacity:1, warehouse:1, build_year:1402,
+    floor_id:'طبقه چهارم', total_floors:8, type_evidence_id:'تک برگ', floor_type:'سرامیک',
+    aotal_price:12800000000, price_per_meter:94814814, elevator:true, has_balcony:true,
+    has_storage:true, has_parking:true, cooling:'اسپلیت', heating:'از کف',
+    images_cover:true, images:4, video_link:'https://dotmelk.example/v/24891',
+    display_status_Ad:'برای همه نمایش داده شود', is_vip:true,
+  };
+</script>
+<script src="../assets/dashboard.js"></script>
+<script src="../assets/advertise-form.js"></script>
+</body>
+</html>

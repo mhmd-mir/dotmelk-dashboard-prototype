@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>پروتوتایپ داشبورد داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body{display:grid;place-items:center;min-height:100vh;background:
+    radial-gradient(1200px 600px at 80% -10%,rgba(109,40,217,.18),transparent 55%),
+    radial-gradient(900px 500px at 10% 110%,rgba(15,118,110,.12),transparent 55%),
+    var(--bg);padding:24px}
+  .landing{width:min(720px,100%);text-align:center}
+  .l-logo{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#7C3AED,#5B21B6);display:grid;place-items:center;color:#fff;margin:0 auto 20px;box-shadow:0 18px 40px rgba(109,40,217,.3)}
+  .l-logo svg{width:38px;height:38px}
+  .landing h1{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:0 0 8px}
+  .landing .sub{color:var(--muted);font-size:15px;margin:0 auto 8px;max-width:520px;line-height:1.8}
+  .l-tag{display:inline-flex;align-items:center;gap:6px;background:var(--primary-soft);color:var(--primary);font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:26px}
+  .l-tag svg{width:15px;height:15px}
+  .l-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.l-cards{grid-template-columns:1fr}}
+  .l-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2xl);padding:26px 22px;text-align:center;transition:.18s var(--ease);cursor:pointer;text-decoration:none;color:inherit;box-shadow:var(--shadow-xs);display:block}
+  .l-card:hover{transform:translateY(-4px);border-color:var(--primary-border);box-shadow:var(--shadow-md)}
+  .l-ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin:0 auto 16px}
+  .l-ic.desk{background:var(--primary-soft);color:var(--primary)}
+  .l-ic.mob{background:var(--teal-soft);color:var(--teal)}
+  .l-ic svg{width:30px;height:30px}
+  .l-card h2{font-size:18px;font-weight:800;margin:0 0 6px}
+  .l-card p{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.7}
+  .l-go{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13.5px}
+  .l-card.desk-card .l-go{color:var(--primary)}
+  .l-card.mob-card .l-go{color:var(--teal)}
+  .l-go svg{width:16px;height:16px}
+  .l-foot{margin-top:26px;font-size:12px;color:var(--subtle)}
+  .l-foot b{color:var(--text-2)}
+</style>
+</head>
+<body>
+  <div class="landing">
+    <div class="l-logo"><i data-lucide="layout-grid"></i></div>
+    <div class="l-tag"><i data-lucide="sparkles"></i>نسخه‌ی پیشنهادی · جایگزین فیگما</div>
+    <h1>پروتوتایپ داشبورد داتملک</h1>
+    <p class="sub">پنل مدیریت (CMS) داتملک — نسخه‌ی نمایشی برای ارائه. یکی از دو حالت نمایش را انتخاب کنید.</p>
+
+    <div class="l-cards">
+      <a class="l-card desk-card" href="advertises.html">
+        <div class="l-ic desk"><i data-lucide="monitor"></i></div>
+        <h2>حالت دسکتاپ</h2>
+        <p>پنل کامل با منوی کناری، جدول داده، فیلتر پیشرفته و فرم‌های مدیریتی.</p>
+        <span class="l-go">ورود به مدیریت آگهی‌ها<i data-lucide="arrow-left"></i></span>
+      </a>
+      <a class="l-card mob-card" href="mobile/advertises.html">
+        <div class="l-ic mob"><i data-lucide="smartphone"></i></div>
+        <h2>حالت موبایل</h2>
+        <p>تجربه‌ی اپ‌گونه با منوی کشویی، ناوبری پایین، کارت‌ها و فیلتر تمام‌صفحه.</p>
+        <span class="l-go">ورود به مدیریت آگهی‌ها<i data-lucide="arrow-left"></i></span>
+      </a>
+    </div>
+
+    <div class="l-foot">برای شروع، صفحه‌ی فعال این نسخه <b>«مدیریت آگهی‌ها»</b> است؛ سایر بخش‌ها در گام‌های بعدی تکمیل می‌شوند.</div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

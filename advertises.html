@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>مدیریت آگهی‌ها · پنل داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="advertises">
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div>
+          <h1>مدیریت آگهی‌ها</h1>
+          <p>همه آگهی‌های ثبت‌شده در سامانه · جستجو، فیلتر، تغییر وضعیت، نردبان و ثبت آگهی</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-outline" data-toast="خروجی اکسل در نسخه دمو غیرفعال است"><i data-lucide="file-down"></i>خروجی اکسل</button>
+          <button class="btn btn-primary" onclick="openModal('addTreeModal')"><i data-lucide="plus"></i>ثبت آگهی</button>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-box" id="searchBox">
+          <i data-lucide="search" class="si"></i>
+          <input id="searchInput" placeholder="جستجو در عنوان یا کد آگهی…"/>
+          <button class="clr" onclick="clearSearch()"><i data-lucide="x"></i></button>
+        </div>
+        <button class="tool-btn" id="filterBtn" onclick="openModal('filterModal')">
+          <i data-lucide="sliders-horizontal"></i>فیلترها
+          <span class="count hidden" id="filterCount">0</span>
+        </button>
+        <div class="pos-rel">
+          <button class="tool-btn" onclick="toggleColPop(event)"><i data-lucide="columns-3"></i>ستون‌ها</button>
+          <div class="popover" id="colPop"><div class="pop-title">نمایش ستون‌ها</div><div id="colPopList"></div></div>
+        </div>
+        <button class="tool-btn" id="densityBtn" onclick="toggleDensity()"><i data-lucide="rows-3"></i>فشرده</button>
+
+        <div class="tool-divider"></div>
+
+        <div class="bulk-bar" id="bulkBar">
+          <span class="bsel"><span id="selCount">۰</span> مورد انتخاب شد</span>
+          <button class="btn btn-sm btn-soft" onclick="openStatusModal()"><i data-lucide="refresh-cw"></i>تغییر وضعیت</button>
+          <button class="btn btn-sm btn-soft" onclick="ladderSelected()"><i data-lucide="trending-up"></i>نردبان</button>
+          <button class="btn btn-sm btn-danger-soft" onclick="deleteSelected()"><i data-lucide="trash-2"></i>حذف</button>
+        </div>
+      </div>
+
+      <!-- Active filter chips -->
+      <div class="chips-row" id="chipsRow"></div>
+
+      <!-- Table -->
+      <div class="table-wrap" id="tableWrap">
+        <div class="table-scroll">
+          <table class="dt" id="adTable">
+            <thead><tr id="headRow"></tr></thead>
+            <tbody id="adBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ FILTER MODAL ============ -->
+<div class="modal-overlay filter-modal" id="filterModal">
+  <div class="modal m-lg">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="sliders-horizontal"></i></div>
+      <h3>فیلتر آگهی‌ها <span class="mh-sub">دامنه‌ی فیلتر مطابق سامانه</span></h3>
+      <button class="modal-close" onclick="closeModal('filterModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="filter-top">
+        <div class="filter-fieldsearch">
+          <i data-lucide="search" class="si"></i>
+          <input id="fieldSearch" placeholder="جستجوی بین فیلترها (مثلاً: قیمت، اتاق، سند)…" oninput="filterFields(this.value)"/>
+        </div>
+      </div>
+      <div class="filter-layout">
+        <nav class="filter-nav" id="filterNav"></nav>
+        <div class="filter-content" id="filterContent">
+
+          <!-- GROUP: location & category -->
+          <section class="fgroup" id="fg-loc" data-nav="محدوده و دسته‌بندی" data-icon="map-pin">
+            <div class="fg-title"><i data-lucide="map-pin"></i>محدوده و دسته‌بندی</div>
+            <div class="grid-3">
+              <div class="field" data-key="province" data-label="استان"><label>استان</label>
+                <select><option value="">همه</option><option>تهران</option><option>البرز</option><option>اصفهان</option><option>خراسان رضوی</option><option>فارس</option></select></div>
+              <div class="field" data-key="town" data-label="شهرستان"><label>شهرستان</label>
+                <select><option value="">همه</option><option>تهران</option><option>شمیرانات</option><option>ری</option><option>کرج</option></select></div>
+              <div class="field" data-key="city" data-label="شهر"><label>شهر</label>
+                <select><option value="">همه</option><option>تهران</option><option>لواسان</option><option>شهریار</option><option>کرج</option></select></div>
+              <div class="field" data-key="area" data-label="منطقه"><label>منطقه</label>
+                <select><option value="">همه</option><option>منطقه ۱</option><option>منطقه ۲</option><option>منطقه ۳</option><option>منطقه ۵</option></select></div>
+              <div class="field" data-key="sector" data-label="محله"><label>محله</label>
+                <select><option value="">همه</option><option>سعادت‌آباد</option><option>الهیه</option><option>پونک</option><option>نیاوران</option><option>ولنجک</option></select></div>
+              <div class="field" data-key="adType" data-label="نوع آگهی"><label>نوع آگهی</label>
+                <select><option value="">همه</option><option>فروش</option><option>رهن و اجاره</option><option>پیش‌فروش</option><option>مشارکت در ساخت</option><option>اجاره کوتاه‌مدت</option></select></div>
+              <div class="field" data-key="status" data-label="وضعیت انتشار"><label>وضعیت انتشار</label>
+                <select><option value="">همه</option><option>در انتظار انتشار</option><option>نیاز به ویرایش</option><option>رد شده</option><option>بایگانی</option><option>حذف شده</option><option>منتشر شده عمومی</option><option>منتشر شده مردمی</option><option>منتشر شده املاک</option><option>منقضی شده</option></select></div>
+              <div class="field" data-key="document" data-label="نوع سند"><label>نوع سند</label>
+                <select><option value="">همه</option><option>تک برگ</option><option>سند شخصی</option><option>قولنامه</option><option>وکالتی</option><option>مشاع</option><option>اوقافی</option><option>تعاونی</option><option>دولتی</option><option>بدون سند</option></select></div>
+              <div class="field" data-key="floor" data-label="طبقه"><label>طبقه</label>
+                <select><option value="">همه</option><option>زیر همکف</option><option>همکف</option><option>طبقه اول</option><option>طبقه دوم</option><option>طبقه سوم</option><option>طبقه چهارم</option><option>طبقه پنجم</option><option>بالاتر از طبقه دهم</option></select></div>
+            </div>
+          </section>
+
+          <!-- GROUP: advertiser -->
+          <section class="fgroup" id="fg-owner" data-nav="آگهی‌دهنده" data-icon="user-round">
+            <div class="fg-title"><i data-lucide="user-round"></i>آگهی‌دهنده</div>
+            <div class="grid-2">
+              <div class="field" data-key="agency" data-label="نام آژانس"><label>نام آژانس</label>
+                <div class="ss-trigger" data-ss-type="agency" data-ss-multi="1" data-ph="برای انتخاب آژانس کلیک کنید…" onclick="SearchSelect.open(this)">
+                  <span class="ss-placeholder">برای انتخاب آژانس کلیک کنید…</span>
+                  <i data-lucide="chevron-down" class="ss-arrow"></i>
+                </div>
+                <div class="hint">از سرور جستجو می‌شود · چند آژانس قابل انتخاب است</div>
+              </div>
+              <div class="field" data-key="adOwner" data-label="آگهی‌دهنده (شخص)"><label>آگهی‌دهنده (شخص)</label>
+                <div class="ss-trigger" data-ss-type="person" data-ss-multi="0" data-ph="برای انتخاب شخص کلیک کنید…" onclick="SearchSelect.open(this)">
+                  <span class="ss-placeholder">برای انتخاب شخص کلیک کنید…</span>
+                  <i data-lucide="chevron-down" class="ss-arrow"></i>
+                </div>
+                <div class="hint">بر اساس جستجو از سرور نمایش داده می‌شود</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- GROUP: features & media -->
+          <section class="fgroup" id="fg-media" data-nav="امکانات و رسانه" data-icon="image">
+            <div class="fg-title"><i data-lucide="image"></i>امکانات و رسانه</div>
+            <div class="grid-4">
+              <div class="field" data-key="hasImage" data-label="تصویر"><label>تصویر</label>
+                <div class="seg" data-seg><button type="button" class="on" data-v="">همه</button><button type="button" data-v="2">دارد</button><button type="button" data-v="1">ندارد</button></div></div>
+              <div class="field" data-key="hasVideo" data-label="ویدیو"><label>ویدیو</label>
+                <div class="seg" data-seg><button type="button" class="on" data-v="">همه</button><button type="button" data-v="2">دارد</button><button type="button" data-v="1">ندارد</button></div></div>
+              <div class="field" data-key="hasElevator" data-label="آسانسور"><label>آسانسور</label>
+                <div class="seg" data-seg><button type="button" class="on" data-v="">همه</button><button type="button" data-v="2">دارد</button><button type="button" data-v="1">ندارد</button></div></div>
+              <div class="field" data-key="hasVirtualTour" data-label="تور مجازی"><label>تور مجازی</label>
+                <div class="seg" data-seg><button type="button" class="on" data-v="">همه</button><button type="button" data-v="2">دارد</button><button type="button" data-v="1">ندارد</button></div></div>
+            </div>
+          </section>
+
+          <!-- GROUP: counts -->
+          <section class="fgroup" id="fg-count" data-nav="تعداد" data-icon="hash">
+            <div class="fg-title"><i data-lucide="hash"></i>تعداد</div>
+            <div class="grid-3">
+              <div class="field" data-key="rooms" data-label="تعداد اتاق"><label>تعداد اتاق</label>
+                <div class="range"><input type="number" placeholder="از" data-from/><span class="dash">تا</span><input type="number" placeholder="تا" data-to/></div></div>
+              <div class="field" data-key="parking" data-label="تعداد پارکینگ"><label>تعداد پارکینگ</label>
+                <div class="range"><input type="number" placeholder="از" data-from/><span class="dash">تا</span><input type="number" placeholder="تا" data-to/></div></div>
+              <div class="field" data-key="warehouse" data-label="تعداد انباری"><label>تعداد انباری</label>
+                <div class="range"><input type="number" placeholder="از" data-from/><span class="dash">تا</span><input type="number" placeholder="تا" data-to/></div></div>
+            </div>
+          </section>
+
+          <!-- GROUP: price -->
+          <section class="fgroup" id="fg-price" data-nav="مبلغ" data-icon="banknote">
+            <div class="fg-title"><i data-lucide="banknote"></i>مبلغ</div>
+            <div class="grid-3">
+              <div class="field" data-key="salePrice" data-label="مبلغ فروش و مشارکت"><label>مبلغ فروش و مشارکت</label>
+                <div class="range"><div class="input-suffix"><input type="number" placeholder="از" data-from/><span class="sfx">تومان</span></div><span class="dash">تا</span><div class="input-suffix"><input type="number" placeholder="تا" data-to/><span class="sfx">تومان</span></div></div></div>
+              <div class="field" data-key="rent" data-label="مبلغ اجاره"><label>مبلغ اجاره</label>
+                <div class="range"><div class="input-suffix"><input type="number" placeholder="از" data-from/><span class="sfx">تومان</span></div><span class="dash">تا</span><div class="input-suffix"><input type="number" placeholder="تا" data-to/><span class="sfx">تومان</span></div></div></div>
+              <div class="field" data-key="mortgage" data-label="مبلغ رهن"><label>مبلغ رهن</label>
+                <div class="range"><div class="input-suffix"><input type="number" placeholder="از" data-from/><span class="sfx">تومان</span></div><span class="dash">تا</span><div class="input-suffix"><input type="number" placeholder="تا" data-to/><span class="sfx">تومان</span></div></div></div>
+            </div>
+          </section>
+
+          <!-- GROUP: area -->
+          <section class="fgroup" id="fg-area" data-nav="مساحت" data-icon="ruler">
+            <div class="fg-title"><i data-lucide="ruler"></i>مساحت</div>
+            <div class="grid-2">
+              <div class="field" data-key="area" data-label="مساحت زمین"><label>مساحت زمین</label>
+                <div class="range"><div class="input-suffix"><input type="number" placeholder="از" data-from/><span class="sfx">متر</span></div><span class="dash">تا</span><div class="input-suffix"><input type="number" placeholder="تا" data-to/><span class="sfx">متر</span></div></div></div>
+              <div class="field" data-key="baseArea" data-label="مساحت زیربنا"><label>مساحت زیربنا</label>
+                <div class="range"><div class="input-suffix"><input type="number" placeholder="از" data-from/><span class="sfx">متر</span></div><span class="dash">تا</span><div class="input-suffix"><input type="number" placeholder="تا" data-to/><span class="sfx">متر</span></div></div></div>
+            </div>
+          </section>
+
+          <!-- GROUP: dates -->
+          <section class="fgroup" id="fg-date" data-nav="تاریخ" data-icon="calendar-days">
+            <div class="fg-title"><i data-lucide="calendar-days"></i>تاریخ</div>
+            <div class="grid-2">
+              <div class="field" data-key="createDate" data-label="تاریخ ثبت"><label>تاریخ ثبت</label>
+                <div class="range"><input placeholder="از تاریخ" data-from/><span class="dash">تا</span><input placeholder="تا تاریخ" data-to/></div></div>
+              <div class="field" data-key="updateDate" data-label="تاریخ ویرایش"><label>تاریخ ویرایش</label>
+                <div class="range"><input placeholder="از تاریخ" data-from/><span class="dash">تا</span><input placeholder="تا تاریخ" data-to/></div></div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger-soft" onclick="clearFilters()"><i data-lucide="eraser"></i>حذف فیلترها</button>
+      <div class="grow"></div>
+      <button class="btn btn-ghost" onclick="closeModal('filterModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="applyFilters()"><i data-lucide="check"></i>اعمال فیلتر</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHANGE STATUS MODAL ============ -->
+<div class="modal-overlay" id="statusModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="refresh-cw"></i></div>
+      <h3>تغییر وضعیت آگهی‌ها</h3>
+      <button class="modal-close" onclick="closeModal('statusModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field" style="margin-bottom:16px">
+        <label>انتخاب وضعیت <span class="req">*</span></label>
+        <select id="bulkStatusSelect">
+          <option value="">وضعیت را انتخاب کنید…</option>
+          <option>در انتظار انتشار</option><option>نیاز به ویرایش</option><option>رد شده</option>
+          <option>بایگانی</option><option>حذف شده</option><option>منتشر شده عمومی</option>
+          <option>منتشر شده مردمی</option><option>منتشر شده املاک</option><option>منقضی شده</option>
+        </select>
+      </div>
+      <div class="t-caption" style="margin-bottom:8px">آگهی‌های انتخاب‌شده:</div>
+      <div id="statusChips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+    <div class="modal-foot">
+      <div class="grow"></div>
+      <button class="btn btn-ghost" onclick="closeModal('statusModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="confirmBulkStatus()"><i data-lucide="check"></i>تایید</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADD (type tree) MODAL ============ -->
+<div class="modal-overlay" id="addTreeModal">
+  <div class="modal m-md">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="plus"></i></div>
+      <h3>ثبت آگهی جدید <span class="mh-sub">نوع آگهی ← کاربری ← نوع ملک را انتخاب کنید</span></h3>
+      <button class="modal-close" onclick="closeModal('addTreeModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="tree" id="addTree"></div>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · مدیریت آگهی‌ها</div>
+
+<script>window.DASHBOARD_PAGE = { active:'6-1', breadcrumb:['مدیریت آگهی‌ها','همه آگهی‌ها'] };</script>
+<script src="assets/dashboard.js?v=2"></script>
+<script src="assets/advertises.js?v=2"></script>
+</body>
+</html>
