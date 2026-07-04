@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>سوالات متداول · پنل داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>سوالات متداول</h1>
+          <p>مدیریت پرسش و پاسخ‌های رایج کاربران که در صفحه «سوالات متداول» نمایش داده می‌شود</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openFaqModal()"><i data-lucide="plus"></i>سوال جدید</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" id="faqSearchBox">
+          <i data-lucide="search" class="si"></i>
+          <input id="faqSearchInput" placeholder="جستجو در سوال یا پاسخ…"/>
+          <button class="clr" onclick="document.getElementById('faqSearchInput').value='';onFaqSearch('');document.getElementById('faqSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+        </div>
+        <span class="t-caption" id="faqCount" style="white-space:nowrap"></span>
+      </div>
+
+      <div class="faq-list" id="faqList"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADD/EDIT FAQ MODAL ============ -->
+<div class="modal-overlay" id="faqModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="help-circle"></i></div>
+      <h3 id="faqModalTitle">سوال جدید</h3>
+      <button class="modal-close" onclick="closeModal('faqModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field" style="margin-bottom:14px"><label>سوال <span class="req">*</span></label><input id="faqQInput" placeholder="سوال را وارد کنید"/></div>
+      <div class="field"><label>پاسخ <span class="req">*</span></label><textarea id="faqAInput" rows="5" placeholder="پاسخ را وارد کنید"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <div class="grow"></div>
+      <button class="btn btn-ghost" onclick="closeModal('faqModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveFaq()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · سوالات متداول</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-5', breadcrumb:['محتوای عمومی','سوالات متداول'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/general-content.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('faqSearchInput').addEventListener('input',e=>{
+      document.getElementById('faqSearchBox').classList.toggle('has-val', e.target.value.length>0);
+      onFaqSearch(e.target.value);
+    });
+  });
+</script>
+</body>
+</html>

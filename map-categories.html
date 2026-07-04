@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>دسته نقشه · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="map-categories">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>دسته‌های نقشه</h1>
+          <p>دسته‌بندی لایه‌های نمایشی در نقشه سامانه</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openMapCatModal()"><i data-lucide="plus"></i>افزودن دسته</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="search-box" id="mcSearchBox">
+            <i data-lucide="search"></i>
+            <input type="text" id="mcSearchInput" placeholder="جستجو در دسته‌ها..."/>
+            <button class="clear-btn" onclick="mcSearch='';document.getElementById('mcSearchInput').value='';renderMapCatsTable();document.getElementById('mcSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th style="width:48px">ردیف</th>
+                  <th>نام دسته</th>
+                  <th>تاریخ ایجاد</th>
+                  <th>آخرین ویرایش</th>
+                  <th style="width:100px">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="mapCatsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- modal -->
+<div class="modal-overlay" id="mapCatModal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head">
+      <h3 id="mcModalTitle">افزودن دسته نقشه</h3>
+      <button class="modal-close" onclick="closeModal('mapCatModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mcId"/>
+      <div class="field">
+        <label>نام دسته <span class="req">*</span></label>
+        <input id="mcTitle" placeholder="مثال: مسکونی"/>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('mapCatModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveMapCat()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · دسته نقشه</div>
+<script>window.DASHBOARD_PAGE = { active:'3-7', breadcrumb:['تنظیمات پایه','دسته نقشه'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>

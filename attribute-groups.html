@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>گروه‌بندی فیلدها · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="attribute-groups">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>گروه‌بندی فیلدها</h1>
+          <p>تعریف گروه‌های نمایشی برای سازماندهی شاخص‌های ملک</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openAttrGroupModal()"><i data-lucide="plus"></i>افزودن گروه</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="search-box" id="agSearchBox">
+            <i data-lucide="search"></i>
+            <input type="text" id="agSearchInput" placeholder="جستجو در گروه‌ها..."/>
+            <button class="clear-btn" onclick="agSearch='';document.getElementById('agSearchInput').value='';renderAttrGroupsTable();document.getElementById('agSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th style="width:48px">ردیف</th>
+                  <th>نام گروه</th>
+                  <th style="width:80px">ترتیب</th>
+                  <th style="width:100px">تعداد ستون</th>
+                  <th>تاریخ ایجاد</th>
+                  <th style="width:100px">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="attrGroupsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- modal -->
+<div class="modal-overlay" id="attrGroupModal">
+  <div class="modal" style="width:440px">
+    <div class="modal-head">
+      <h3 id="agModalTitle">افزودن گروه فیلد</h3>
+      <button class="modal-close" onclick="closeModal('attrGroupModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="agId"/>
+      <div class="field">
+        <label>نام گروه <span class="req">*</span></label>
+        <input id="agTitle" placeholder="مثال: مشخصات اصلی"/>
+      </div>
+      <div class="field">
+        <label>ترتیب نمایش</label>
+        <input id="agPriority" type="number" placeholder="۱" min="1"/>
+      </div>
+      <div class="field">
+        <label>تعداد ستون در نمایش</label>
+        <select id="agCellCount">
+          <option value="1">۱ ستون</option>
+          <option value="2" selected>۲ ستون</option>
+          <option value="3">۳ ستون</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('attrGroupModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveAttrGroup()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · گروه‌بندی فیلدها</div>
+<script>window.DASHBOARD_PAGE = { active:'3-2', breadcrumb:['تنظیمات پایه','گروه‌بندی فیلدها'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>

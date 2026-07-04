@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>سایر تنظیمات · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.bs-row{display:grid;grid-template-columns:220px 140px 1fr;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
+.bs-row:last-child{border-bottom:none}
+.bs-label{font-size:14px;font-weight:600;color:var(--text)}
+.bs-key{font-size:11px;font-family:monospace;background:var(--bg);padding:2px 8px;border-radius:4px;border:1px solid var(--border)}
+.bs-input{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:Vazirmatn,sans-serif;font-size:13px;background:var(--bg);color:var(--text);transition:border-color .15s}
+.bs-input:focus{outline:none;border-color:var(--primary)}
+.bs-head{display:grid;grid-template-columns:220px 140px 1fr;gap:16px;padding:0 0 8px;border-bottom:2px solid var(--border);margin-bottom:4px;font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body data-page="base-settings">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>سایر تنظیمات</h1>
+          <p>پیکربندی پایه سامانه — مقادیر را ویرایش کرده و ذخیره کنید</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="saveBaseSettings()"><i data-lucide="save"></i>ذخیره همه</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:24px 28px">
+        <div class="bs-head">
+          <span>عنوان تنظیم</span>
+          <span>کلید (key)</span>
+          <span>مقدار</span>
+        </div>
+        <div id="baseSettingsBody"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · سایر تنظیمات</div>
+<script>window.DASHBOARD_PAGE = { active:'3-5', breadcrumb:['تنظیمات پایه','سایر تنظیمات'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>

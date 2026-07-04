@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>کاربران سیستم · مدیریت کاربران · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.av-circle{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;flex-shrink:0}
+</style>
+</head>
+<body data-page="system-users">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>کاربران سیستم</h1>
+          <p>کاربران مدیریتی پنل داتملک با محدوده جغرافیایی و نقش‌های سیستمی</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="location.href='system-user-form.html'"><i data-lucide="plus"></i>افزودن کاربر سیستم</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" id="sysSearchBox">
+          <i data-lucide="search" class="si"></i>
+          <input id="sysSearchInput" placeholder="جستجو با نام یا نام کاربری…"/>
+          <button class="clr" onclick="document.getElementById('sysSearchInput').value='';sysSearch='';renderSysUsersTable();document.getElementById('sysSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="dt">
+            <thead>
+              <tr>
+                <th style="width:48px">ردیف</th>
+                <th>نام کامل / نام کاربری</th>
+                <th>موبایل</th>
+                <th>نقش‌ها</th>
+                <th>محدوده</th>
+                <th>وضعیت</th>
+                <th style="width:100px">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="sysUsersBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="sysPagination"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · کاربران سیستم</div>
+<script>window.DASHBOARD_PAGE = { active:'2-5', breadcrumb:['مدیریت کاربران','کاربران سیستم'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/users.js"></script>
+</body>
+</html>

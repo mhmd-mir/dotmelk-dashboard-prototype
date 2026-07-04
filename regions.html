@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>محدوده‌ها · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.region-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;width:fit-content;margin-bottom:20px}
+.region-tab{padding:8px 18px;font-size:13px;font-family:Vazirmatn,sans-serif;border:none;background:transparent;cursor:pointer;color:var(--text-muted);transition:all .15s;border-left:1px solid var(--border)}
+.region-tab:first-child{border-right:none}
+.region-tab:last-child{border-left:none}
+.region-tab.active{background:var(--primary);color:#fff;font-weight:600}
+.region-tab:not(.active):hover{background:var(--primary-soft);color:var(--primary)}
+</style>
+</head>
+<body data-page="regions">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>محدوده‌ها</h1>
+          <p>مدیریت تقسیمات جغرافیایی — استان تا روستا</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openRegionModal()"><i data-lucide="plus"></i>افزودن محدوده</button>
+        </div>
+      </div>
+
+      <div class="region-tabs">
+        <button class="region-tab active" data-tab="1" onclick="switchRegionTab(1)">استان</button>
+        <button class="region-tab" data-tab="2" onclick="switchRegionTab(2)">شهرستان</button>
+        <button class="region-tab" data-tab="3" onclick="switchRegionTab(3)">شهر</button>
+        <button class="region-tab" data-tab="4" onclick="switchRegionTab(4)">ناحیه</button>
+        <button class="region-tab" data-tab="5" onclick="switchRegionTab(5)">منطقه</button>
+        <button class="region-tab" data-tab="6" onclick="switchRegionTab(6)">محله</button>
+        <button class="region-tab" data-tab="7" onclick="switchRegionTab(7)">روستا</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="search-box" id="regionSearchBox">
+            <i data-lucide="search"></i>
+            <input type="text" id="regionSearchInput" placeholder="جستجو در محدوده‌ها..."/>
+            <button class="clear-btn" onclick="regionSearch='';document.getElementById('regionSearchInput').value='';renderRegionsTable();document.getElementById('regionSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="dt">
+              <thead id="regionsHead">
+                <tr>
+                  <th style="width:48px">ردیف</th>
+                  <th>نام</th>
+                  <th>شناسه GIS</th>
+                  <th style="width:100px">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="regionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- modal -->
+<div class="modal-overlay" id="regionModal">
+  <div class="modal" style="width:460px">
+    <div class="modal-head">
+      <h3 id="regionModalTitle">افزودن محدوده</h3>
+      <button class="modal-close" onclick="closeModal('regionModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="regionId"/>
+      <input type="hidden" id="regionTabVal"/>
+      <div class="field" id="regionParentRow" style="display:none">
+        <label id="regionParentLabel">والد</label>
+        <select id="regionParentId"></select>
+      </div>
+      <div class="field">
+        <label>نام محدوده <span class="req">*</span></label>
+        <input id="regionName" placeholder="نام محدوده را وارد کنید"/>
+      </div>
+      <div class="field">
+        <label>شناسه GIS</label>
+        <input id="regionGisId" placeholder="شناسه GIS" dir="ltr"/>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('regionModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveRegion()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · محدوده‌ها</div>
+<script>window.DASHBOARD_PAGE = { active:'3-3', breadcrumb:['تنظیمات پایه','محدوده‌ها'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>

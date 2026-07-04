@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>گروه‌بندی درخواست‌ها · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.m-tree-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--surface)}
+.m-tree-row:last-child{border-bottom:none}
+.m-tree-name{flex:1;font-size:14px;font-weight:500}
+.m-tree-actions{display:flex;gap:2px}
+.m-legend{display:flex;gap:12px;padding:10px 12px;flex-wrap:wrap}
+.m-legend-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted)}
+.m-legend-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">گروه‌بندی درخواست‌ها</div><div class="s">تنظیمات پایه</div></div>
+    <button class="m-iconbtn" onclick="mOpenTreeForm('req',0,0)"><i data-lucide="plus"></i></button>
+  </header>
+
+  <div class="m-legend">
+    <div class="m-legend-item"><div class="m-legend-dot" style="background:var(--primary)"></div>نوع درخواست</div>
+    <div class="m-legend-item"><div class="m-legend-dot" style="background:#0891b2"></div>نوع کاربری</div>
+    <div class="m-legend-item"><div class="m-legend-dot" style="background:#16a34a"></div>نوع ملک</div>
+  </div>
+
+  <div class="m-scroll" style="padding-bottom:80px">
+    <div id="mReqGroupTree"></div>
+  </div>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Tree form overlay (shared IDs with ad-groups — only one page loads at a time) -->
+  <section class="m-filter" id="mTreeForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mTreeForm',false)"><i data-lucide="x"></i></button>
+      <h3 id="mTreeFormTitle">افزودن</h3>
+      <button class="clr" style="color:var(--primary);background:none;border:none;font-size:13px;cursor:pointer" onclick="mSaveTree()">ذخیره</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px">
+      <input type="hidden" id="mTreeEntity"/>
+      <input type="hidden" id="mTreeParentId"/>
+      <input type="hidden" id="mTreeDepth"/>
+      <input type="hidden" id="mTreeId"/>
+      <div class="field">
+        <label>نام <span class="req">*</span></label>
+        <input id="mTreeTitle" placeholder="نام را وارد کنید"/>
+      </div>
+    </div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mTreeForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSaveTree()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+</div>
+<script>window.DASHBOARD_PAGE={active:'3-12',breadcrumb:['تنظیمات پایه','گروه‌بندی درخواست‌ها']};</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/settings.js"></script>
+<script src="assets/m-settings.js"></script>
+</body>
+</html>

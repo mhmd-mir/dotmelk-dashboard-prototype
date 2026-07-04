@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>مبلغ اشتراک · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.sub-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;width:fit-content;margin-bottom:24px}
+.sub-tab-btn{padding:8px 24px;font-size:13px;font-family:Vazirmatn,sans-serif;border:none;background:transparent;cursor:pointer;color:var(--text-muted);transition:all .15s}
+.sub-tab-btn.active{background:var(--primary);color:#fff;font-weight:600}
+.sub-row{display:grid;grid-template-columns:1fr 200px;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
+.sub-row:last-child{border-bottom:none}
+.sub-label{font-size:14px;font-weight:500;color:var(--text)}
+.sub-input-wrap{display:flex;align-items:center;gap:8px}
+.sub-input{width:120px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:Vazirmatn,sans-serif;font-size:13px;background:var(--bg);color:var(--text);text-align:center;transition:border-color .15s}
+.sub-input:focus{outline:none;border-color:var(--primary)}
+.sub-unit{font-size:12px;white-space:nowrap}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.month-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.month-card .month-label{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.month-card .month-input{width:80px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:15px;font-family:Vazirmatn,sans-serif;text-align:center;background:var(--surface)}
+.month-card .month-input:focus{outline:none;border-color:var(--primary)}
+.month-card .month-unit{font-size:11px;color:var(--text-muted);margin-top:4px}
+</style>
+</head>
+<body data-page="subscription-price">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>مبلغ اشتراک</h1>
+          <p>تعریف قیمت سرویس‌ها و ضرایب مدت اشتراک</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="saveSubPrices()"><i data-lucide="save"></i>ذخیره</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-tab="base" onclick="switchSubTab('base')">مبالغ پایه</button>
+        <button class="sub-tab-btn" data-tab="months" onclick="switchSubTab('months')">ضریب ماه‌ها</button>
+      </div>
+
+      <!-- Tab 1: Base Prices -->
+      <div class="card" style="padding:24px 28px" id="subBasePanel">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">قیمت‌های پایه ماهانه برای هر سرویس (تومان)</div>
+        <div id="subBaseBody"></div>
+      </div>
+
+      <!-- Tab 2: Month Coefficients -->
+      <div class="card" style="padding:24px 28px" id="subMonthsPanel">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">ضریب تخفیف برای هر مدت اشتراک — عدد ۱۰۰ به معنای بدون تخفیف (۱۰۰٪)</div>
+        <div class="month-grid" id="subMonthsBody"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · مبلغ اشتراک</div>
+<script>window.DASHBOARD_PAGE = { active:'3-6', breadcrumb:['تنظیمات پایه','مبلغ اشتراک'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+<script>
+/* Override month rendering to use card layout instead of row layout */
+document.addEventListener('DOMContentLoaded',()=>{
+  if(document.getElementById('subMonthsBody')){
+    const body = document.getElementById('subMonthsBody');
+    body.innerHTML = SUB_PRICES_MONTHS.map(s=>`
+      <div class="month-card">
+        <div class="month-label">${s.label.replace('ضریب ','')}</div>
+        <input type="number" id="sub_${s.key}" value="${s.value}" class="month-input" min="0" max="100" dir="ltr"/>
+        <div class="month-unit">درصد</div>
+      </div>`).join('');
+  }
+});
+</script>
+</body>
+</html>

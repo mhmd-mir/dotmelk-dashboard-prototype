@@ -7,34 +7,34 @@
 /* ---- Sidebar map (exact captions & structure from Flutter home.dart) ---- */
 const SIDEBAR_MENU = [
   { index:'1', caption:'محتوای عمومی', icon:'clipboard-list', children:[
-    { index:'1-1', caption:'اشتراک گذاری اپ داتملک' },
-    { index:'1-2', caption:'توضیحات عمومی آگهی‌ها' },
-    { index:'1-3', caption:'راهنمای استفاده از سامانه' },
-    { index:'1-4', caption:'قوانین و مقررات' },
-    { index:'1-5', caption:'سوالات متداول' },
-    { index:'1-6', caption:'درباره ما' },
-    { index:'1-7', caption:'ارتباط با ما' },
+    { index:'1-1', caption:'اشتراک گذاری اپ داتملک', href:'application.html' },
+    { index:'1-2', caption:'توضیحات عمومی آگهی‌ها', href:'ads-desc.html' },
+    { index:'1-3', caption:'راهنمای استفاده از سامانه', href:'guides.html' },
+    { index:'1-4', caption:'قوانین و مقررات', href:'rules.html' },
+    { index:'1-5', caption:'سوالات متداول', href:'faqs.html' },
+    { index:'1-6', caption:'درباره ما', href:'about.html' },
+    { index:'1-7', caption:'ارتباط با ما', href:'contact.html' },
   ]},
   { index:'2', caption:'مدیریت کاربران', icon:'users', children:[
-    { index:'2-1', caption:'مدیریت گروه‌ها' },
-    { index:'2-2', caption:'مدیریت نقش‌ها' },
-    { index:'2-3', caption:'مدیریت اشخاص' },
-    { index:'2-4', caption:'مدیریت کاربران' },
-    { index:'2-5', caption:'مدیریت کاربران سیستم' },
+    { index:'2-1', caption:'گروه‌ها', href:'groups.html' },
+    { index:'2-2', caption:'نقش‌ها', href:'roles.html' },
+    { index:'2-3', caption:'اشخاص', href:'persons.html' },
+    { index:'2-4', caption:'کاربران', href:'users.html' },
+    { index:'2-5', caption:'کاربران سیستم', href:'system-users.html' },
   ]},
   { index:'3', caption:'تنظیمات پایه', icon:'sliders-horizontal', children:[
-    { index:'3-1', caption:'مدیریت شاخص‌ها (فیلدها)' },
-    { index:'3-2', caption:'مدیریت گروه‌بندی فیلدها' },
-    { index:'3-3', caption:'مدیریت محدوده‌ها' },
-    { index:'3-4', caption:'مدیریت گروه‌های صنفی' },
-    { index:'3-5', caption:'سایر تنظیمات' },
-    { index:'3-6', caption:'تنظیمات مبلغ اشتراک' },
-    { index:'3-7', caption:'مدیریت دسته نقشه' },
-    { index:'3-8', caption:'نوع آگهی' },
-    { index:'3-9', caption:'نوع کاربری' },
-    { index:'3-10', caption:'نوع ملک' },
-    { index:'3-11', caption:'مدیریت گروه‌بندی (آگهی‌ها)' },
-    { index:'3-12', caption:'مدیریت گروه‌بندی (درخواست‌ها)' },
+    { index:'3-1',  caption:'شاخص‌ها (فیلدها)',          href:'attributes.html' },
+    { index:'3-2',  caption:'گروه‌بندی فیلدها',           href:'attribute-groups.html' },
+    { index:'3-3',  caption:'محدوده‌ها',                  href:'regions.html' },
+    { index:'3-4',  caption:'گروه‌های صنفی',              href:'guilds.html' },
+    { index:'3-5',  caption:'سایر تنظیمات',               href:'base-settings.html' },
+    { index:'3-6',  caption:'مبلغ اشتراک',                href:'subscription-price.html' },
+    { index:'3-7',  caption:'دسته نقشه',                  href:'map-categories.html' },
+    { index:'3-8',  caption:'نوع آگهی',                   href:'ad-types.html' },
+    { index:'3-9',  caption:'نوع کاربری',                 href:'user-types.html' },
+    { index:'3-10', caption:'نوع ملک',                    href:'property-types.html' },
+    { index:'3-11', caption:'گروه‌بندی آگهی‌ها',          href:'ad-groups.html' },
+    { index:'3-12', caption:'گروه‌بندی درخواست‌ها',       href:'request-groups.html' },
   ]},
   { index:'4', caption:'مدیریت مشاغل', icon:'store', children:[
     { index:'4-1', caption:'همه مشاغل' },
@@ -82,28 +82,23 @@ const SIDEBAR_MENU = [
 const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
 function faNum(n){ return String(n).replace(/\d/g, d=>FA_DIGITS[d]); }
 function faPrice(n){ if(n==null||n==='')return ''; return faNum(Number(n).toLocaleString('en-US')); }
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ---- Build the shell ---- */
-function buildShell(){
-  const page = window.DASHBOARD_PAGE || {active:'', breadcrumb:[]};
-  const sidebar = document.getElementById('sidebar');
-  const topbar = document.getElementById('topbar');
-  const activeParent = page.active ? page.active.split('-')[0] : '';
-
-  /* sidebar */
+/* ---- Nav HTML builders (shared by desktop sidebar + mobile drawer) ---- */
+function buildDesktopNavHTML(activeFull){
+  const activeParent = activeFull ? activeFull.split('-')[0] : '';
   let nav = '';
   SIDEBAR_MENU.forEach(m=>{
     const isActiveGroup = m.index===activeParent;
-    const open = isActiveGroup;
     let kids = '';
     m.children.forEach(c=>{
-      const act = c.index===page.active;
+      const act = c.index===activeFull;
       const href = c.href || '#';
       const badge = c.badge ? `<span class="cbadge">${c.badge}</span>` : '';
       kids += `<a class="nav-child ${act?'active':''}" href="${href}" ${c.href?'':'data-soon="1"'}>
         <span class="nav-child-label">${c.caption}</span>${badge}</a>`;
     });
-    nav += `<div class="nav-group ${open?'open':''} ${isActiveGroup?'active-group':''}" data-index="${m.index}">
+    nav += `<div class="nav-group ${isActiveGroup?'open active-group':''}" data-index="${m.index}">
       <button class="nav-parent" onclick="toggleNavGroup(this)">
         <i class="ico" data-lucide="${m.icon}"></i>
         <span class="label">${m.caption}</span>
@@ -112,6 +107,40 @@ function buildShell(){
       <div class="nav-children">${kids}</div>
     </div>`;
   });
+  return nav;
+}
+function buildMobileNavHTML(activeFull){
+  const activeParent = activeFull ? activeFull.split('-')[0] : '';
+  return SIDEBAR_MENU.map(m=>{
+    const isActiveGroup = m.index===activeParent;
+    const kids = m.children.map(c=>{
+      const act = c.index===activeFull;
+      const href = c.href || '#';
+      const badge = c.badge ? `<span class="cbadge">${c.badge}</span>` : '';
+      return `<a class="m-nav-child ${act?'active':''}" href="${href}" ${c.href?'':'data-soon="1"'}>${c.caption}${badge}</a>`;
+    }).join('');
+    return `<div class="m-nav-group ${isActiveGroup?'open active-group':''}">
+      <button class="m-nav-parent" onclick="this.closest('.m-nav-group').classList.toggle('open')">
+        <i class="ico" data-lucide="${m.icon}"></i><span class="label">${m.caption}</span><i class="chev" data-lucide="chevron-down"></i></button>
+      <div class="m-nav-children">${kids}</div></div>`;
+  }).join('');
+}
+function buildMobileDrawer(){
+  const el = document.getElementById('mDrawerNav');
+  if(!el) return;
+  const page = window.DASHBOARD_PAGE || {active:''};
+  el.innerHTML = buildMobileNavHTML(page.active);
+  if(window.lucide) lucide.createIcons();
+}
+
+/* ---- Build the shell ---- */
+function buildShell(){
+  const page = window.DASHBOARD_PAGE || {active:'', breadcrumb:[]};
+  const sidebar = document.getElementById('sidebar');
+  const topbar = document.getElementById('topbar');
+
+  /* sidebar */
+  const nav = buildDesktopNavHTML(page.active);
   sidebar.innerHTML = `
     <div class="sidebar-brand">
       <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
@@ -177,6 +206,37 @@ function openModal(id){ const m=document.getElementById(id); if(m){ m.classList.
 function closeModal(el){
   const m = typeof el==='string' ? document.getElementById(el) : el.closest('.modal-overlay');
   if(m){ m.classList.remove('open'); document.body.style.overflow=''; }
+}
+
+/* ---- Confirm dialog (shared everywhere: delete, destructive actions) ---- */
+function confirmDialog({title, message, danger=true, confirmLabel='حذف', onConfirm}){
+  let m = document.getElementById('confirmModal');
+  if(!m){
+    m = document.createElement('div'); m.className='modal-overlay'; m.id='confirmModal';
+    m.innerHTML = `<div class="modal" style="max-width:420px">
+      <div class="modal-body" style="text-align:center;padding:30px 24px 6px">
+        <div class="mh-ico" id="cfIcon" style="width:56px;height:56px;margin:0 auto 14px;border-radius:18px"></div>
+        <h3 id="cfTitle" style="font-size:16px;font-weight:800;margin:0 0 8px"></h3>
+        <p id="cfMsg" style="font-size:13px;color:var(--muted);margin:0;line-height:1.8"></p>
+      </div>
+      <div class="modal-foot" style="justify-content:center">
+        <button class="btn btn-outline" style="flex:1" onclick="closeModal('confirmModal')">انصراف</button>
+        <button class="btn" id="cfConfirmBtn" style="flex:1"></button>
+      </div></div>`;
+    document.body.appendChild(m);
+  }
+  document.getElementById('cfTitle').textContent = title;
+  document.getElementById('cfMsg').textContent = message;
+  const icon = document.getElementById('cfIcon');
+  icon.style.background = danger ? 'var(--danger-soft)' : 'var(--primary-soft)';
+  icon.style.color = danger ? 'var(--danger)' : 'var(--primary)';
+  icon.innerHTML = `<i data-lucide="${danger?'trash-2':'check'}"></i>`;
+  const btn = document.getElementById('cfConfirmBtn');
+  btn.className = 'btn ' + (danger?'btn-danger':'btn-primary');
+  btn.textContent = confirmLabel;
+  btn.onclick = ()=>{ closeModal('confirmModal'); onConfirm && onConfirm(); };
+  openModal('confirmModal');
+  if(window.lucide) lucide.createIcons();
 }
 
 /* ---- Global delegated handlers ---- */
@@ -345,6 +405,7 @@ const SearchSelect = {
 
 document.addEventListener('DOMContentLoaded', ()=>{
   if(document.getElementById('sidebar')) buildShell();
+  if(document.getElementById('mDrawerNav')) buildMobileDrawer();
   SearchSelect.init();
   if(window.lucide) lucide.createIcons();
 });

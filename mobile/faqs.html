@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>سوالات متداول · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">سوالات متداول</div><div class="s">محتوای عمومی</div></div>
+    <button class="m-iconbtn" onclick="mOpenFaqFormNew()" title="سوال جدید"><i data-lucide="plus"></i></button>
+  </header>
+
+  <div class="m-subbar">
+    <div class="m-search">
+      <i data-lucide="search" class="si"></i>
+      <input placeholder="جستجو در سوال یا پاسخ…" oninput="__mFaqSrch=this.value;mRenderFaqs()"/>
+    </div>
+  </div>
+
+  <div class="m-resultbar">
+    <span class="rc" id="mFaqCount"></span>
+  </div>
+
+  <div class="m-scroll"><div id="mFaqList" style="padding-bottom:4px"></div></div>
+
+  <button class="m-fab" onclick="mOpenFaqFormNew()"><i data-lucide="plus"></i>سوال جدید</button>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <!-- Drawer -->
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Actions sheet -->
+  <div class="m-sheet-wrap" id="mFaqSheet">
+    <div class="m-sheet-ov" onclick="mSheet('mFaqSheet',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3>عملیات</h3><button class="x" onclick="mSheet('mFaqSheet',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body">
+        <div class="m-opt" id="mFaqActEdit"><i data-lucide="pencil"></i>ویرایش سوال</div>
+        <div class="m-opt danger" id="mFaqActDel"><i data-lucide="trash-2"></i>حذف سوال</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit FAQ form -->
+  <section class="m-form-overlay" id="mFaqForm">
+    <div class="m-fo-head">
+      <button class="m-iconbtn" onclick="mScreen('mFaqForm',false)"><i data-lucide="x"></i></button>
+      <h3 id="mFaqFormTitle">سوال جدید</h3>
+    </div>
+    <div class="m-fo-body">
+      <div class="field"><label>سوال <span class="req">*</span></label><textarea id="mFaqFQ" rows="3" placeholder="سوال را بنویسید…"></textarea></div>
+      <div class="field"><label>پاسخ <span class="req">*</span></label><textarea id="mFaqFA" rows="6" placeholder="پاسخ را بنویسید…"></textarea></div>
+    </div>
+    <div class="m-fo-foot">
+      <button class="btn btn-outline" onclick="mScreen('mFaqForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSaveFaq()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-5', breadcrumb:['محتوای عمومی','سوالات متداول'] };</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/general-content.js"></script>
+<script src="assets/m-general-content.js"></script>
+<script>document.addEventListener('DOMContentLoaded', mRenderFaqs);</script>
+</body>
+</html>

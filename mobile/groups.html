@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>گروه‌ها · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)" aria-label="منو"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">گروه‌ها</div><div class="s">مدیریت کاربران</div></div>
+    <button class="m-iconbtn" data-toast="اعلان جدیدی ندارید"><i data-lucide="bell"></i></button>
+  </header>
+
+  <div class="m-subbar">
+    <div class="m-search">
+      <i data-lucide="search" class="si"></i>
+      <input id="mGroupSearch" placeholder="جستجو در گروه‌ها…" oninput="mFilterGroups(this.value)"/>
+    </div>
+  </div>
+
+  <div class="m-scroll"><div id="mGroupList"></div></div>
+
+  <button class="m-fab" onclick="mOpenGroupForm(null)"><i data-lucide="plus"></i>افزودن گروه</button>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Action sheet -->
+  <div class="m-sheet-wrap" id="mGroupAction"><div class="m-sheet-ov" onclick="mSheet('mGroupAction',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3 id="mGroupActionTitle" style="font-size:13px;font-weight:700">عملیات</h3><button class="x" onclick="mSheet('mGroupAction',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body">
+        <div class="m-opt" onclick="mGroupDo('edit')"><i data-lucide="pencil"></i>ویرایش گروه</div>
+        <div class="m-opt danger" onclick="mGroupDo('delete')"><i data-lucide="trash-2"></i>حذف گروه</div>
+      </div></div></div>
+
+  <!-- Form overlay: add/edit group -->
+  <section class="m-filter" id="mGroupForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mGroupForm',false)"><i data-lucide="x"></i></button>
+      <h3 id="mGroupFormTitle">افزودن گروه</h3>
+      <button class="clr" style="color:var(--primary);background:none;border:none;font-size:13px;cursor:pointer" onclick="mSaveGroup()">ذخیره</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px">
+      <input type="hidden" id="mGroupId"/>
+      <div class="field" style="margin-bottom:16px">
+        <label>نام فارسی <span class="req">*</span></label>
+        <input id="mGroupPersianName" placeholder="مثلاً: مدیران سامانه"/>
+      </div>
+      <div class="field">
+        <label>نام انگلیسی <span class="req">*</span></label>
+        <input id="mGroupName" placeholder="مثلاً: admin" dir="ltr"/>
+      </div>
+    </div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mGroupForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSaveGroup()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+</div>
+
+<script>window.DASHBOARD_PAGE = { active:'2-1', breadcrumb:['مدیریت کاربران','گروه‌ها'] };</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/users.js"></script>
+<script src="assets/m-users.js"></script>
+</body>
+</html>

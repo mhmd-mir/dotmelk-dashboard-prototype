@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>راهنمای استفاده از سامانه · پنل داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>راهنمای استفاده از سامانه</h1>
+          <p>مدیریت مقالات و فایل‌های راهنمای استفاده از داتملک برای کاربران</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openGuideModal()"><i data-lucide="plus"></i>راهنمای جدید</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" id="guideSearchBox">
+          <i data-lucide="search" class="si"></i>
+          <input id="guideSearchInput" placeholder="جستجو در عنوان یا توضیحات…"/>
+          <button class="clr" onclick="document.getElementById('guideSearchInput').value='';onGuideSearch('');document.getElementById('guideSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+        </div>
+        <span class="t-caption" id="guideCount" style="white-space:nowrap"></span>
+      </div>
+
+      <div class="entity-list" id="guideList"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADD/EDIT GUIDE MODAL ============ -->
+<div class="modal-overlay" id="guideModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="book-open"></i></div>
+      <h3 id="guideModalTitle">راهنمای جدید</h3>
+      <button class="modal-close" onclick="closeModal('guideModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field" style="margin-bottom:14px"><label>عنوان <span class="req">*</span></label><input id="guideTitleInput" placeholder="عنوان راهنما را وارد کنید"/></div>
+      <div class="field" style="margin-bottom:14px"><label>توضیحات</label><input id="guideDescInput" placeholder="توضیح کوتاه درباره این راهنما"/></div>
+      <div class="field">
+        <label>فایل راهنما <span class="req" id="guideFileReq">*</span></label>
+        <div id="guideFileBox"></div>
+        <input type="file" id="guideFileInput" class="hidden" onchange="onGuideFilePick(this)"/>
+        <div class="hint" id="guideFileHint"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="grow"></div>
+      <button class="btn btn-ghost" onclick="closeModal('guideModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveGuide()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · راهنمای سامانه</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-3', breadcrumb:['محتوای عمومی','راهنمای استفاده از سامانه'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/general-content.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('guideSearchInput').addEventListener('input',e=>{
+      document.getElementById('guideSearchBox').classList.toggle('has-val', e.target.value.length>0);
+      onGuideSearch(e.target.value);
+    });
+  });
+</script>
+</body>
+</html>

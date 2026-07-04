@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>درباره ما · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">درباره ما</div><div class="s">محتوای عمومی</div></div>
+    <button class="m-iconbtn" data-toast="اعلان جدیدی ندارید"><i data-lucide="bell"></i></button>
+  </header>
+
+  <div class="m-editor-scroll" id="mEdRoot" style="padding:14px;flex:1;overflow-y:auto;background:var(--bg)"></div>
+
+  <div class="m-actionbar">
+    <span style="font-size:12px;color:var(--muted);font-weight:700"><b id="mEdCountVal">0</b> کاراکتر</span>
+    <div style="flex:1"></div>
+    <button class="btn btn-outline btn-sm" onclick="mEdReset()"><i data-lucide="rotate-ccw"></i>انصراف</button>
+    <button class="btn btn-primary btn-sm" id="mEdSaveBtn" onclick="mEdSave()"><i data-lucide="save"></i>ذخیره</button>
+  </div>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-6', breadcrumb:['محتوای عمومی','درباره ما'] };</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/general-content.js"></script>
+<script src="assets/m-general-content.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>initMEditor({key:'about',hint:'متن معرفی داتملک را وارد کنید…'}));</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>گروه‌ها · مدیریت کاربران · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.av-circle{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;flex-shrink:0}
+</style>
+</head>
+<body data-page="groups">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>گروه‌ها</h1>
+          <p>گروه‌بندی نقش‌های کاربری سامانه · هر نقش به یک گروه تعلق دارد</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openGroupModal(null)"><i data-lucide="plus"></i>افزودن گروه</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" id="groupsSearchBox">
+          <i data-lucide="search" class="si"></i>
+          <input id="groupsSearchInput" placeholder="جستجو در گروه‌ها…"/>
+          <button class="clr" onclick="document.getElementById('groupsSearchInput').value='';groupsSearch='';renderGroupsTable();document.getElementById('groupsSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="dt" id="groupsTable">
+            <thead>
+              <tr>
+                <th style="width:56px">ردیف</th>
+                <th>نام فارسی</th>
+                <th>نام انگلیسی</th>
+                <th style="width:120px">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="groupsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== GROUP MODAL ========== -->
+<div class="modal-overlay" id="groupModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="users"></i></div>
+      <h3 id="groupModalTitle">افزودن گروه</h3>
+      <button class="modal-close" onclick="closeModal('groupModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="groupId"/>
+      <div class="field">
+        <label>نام فارسی <span class="req">*</span></label>
+        <input id="groupPersianName" placeholder="مثلاً: مدیران سامانه"/>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>نام انگلیسی <span class="req">*</span></label>
+        <input id="groupName" placeholder="مثلاً: admin" dir="ltr"/>
+        <div class="hint">فقط حروف لاتین و underline</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="grow"></div>
+      <button class="btn btn-ghost" onclick="closeModal('groupModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveGroup()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · گروه‌ها</div>
+<script>window.DASHBOARD_PAGE = { active:'2-1', breadcrumb:['مدیریت کاربران','گروه‌ها'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/users.js"></script>
+</body>
+</html>

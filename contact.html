@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ارتباط با ما · پنل داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>ارتباط با ما</h1>
+          <p>اطلاعات تماس، شبکه‌های اجتماعی و موقعیت مکانی که در صفحه «ارتباط با ما» نمایش داده می‌شود</p>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="max-width:980px">
+        <div class="grid-2">
+          <div class="field"><label>وب‌سایت</label><input id="cWebsite" placeholder="https://…" style="direction:ltr;text-align:left"/></div>
+          <div class="field"><label>طول جغرافیایی (Lng)</label><input id="cLng" placeholder="51.389822" style="direction:ltr;text-align:left" oninput="updateContactPin()"/></div>
+          <div class="field"><label>تلفن</label><input id="cTel" placeholder="02188776655" maxlength="11" style="direction:ltr;text-align:left"/></div>
+          <div class="field"><label>عرض جغرافیایی (Lat)</label><input id="cLat" placeholder="35.700058" style="direction:ltr;text-align:left" oninput="updateContactPin()"/></div>
+          <div class="field"><label>تلگرام</label><input id="cTelegram" placeholder="@dotmelk_support" style="direction:ltr;text-align:left"/></div>
+          <div class="field"><label>اینستاگرام</label><input id="cInstagram" placeholder="dotmelk.ir" style="direction:ltr;text-align:left"/></div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label>آدرس</label>
+          <textarea id="cAddress" rows="3" placeholder="آدرس کامل دفتر مرکزی را وارد کنید"></textarea>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label>پیش‌نمایش موقعیت روی نقشه</label>
+          <div class="map-mini"><div class="pin"><i data-lucide="map-pin"></i></div><div class="coords mono" id="cCoords">—</div></div>
+        </div>
+        <div class="editor-footer" style="margin-top:18px">
+          <div class="grow"></div>
+          <button class="btn btn-outline" onclick="resetContactForm()"><i data-lucide="rotate-ccw"></i>انصراف</button>
+          <button class="btn btn-primary" onclick="saveContactForm()"><i data-lucide="save"></i>ذخیره تغییرات</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · ارتباط با ما</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-7', breadcrumb:['محتوای عمومی','ارتباط با ما'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/general-content.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>فرم کاربر سیستم · مدیریت کاربران · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.perm-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s;font-size:13px}
+.perm-item:hover{background:var(--primary-soft);border-color:var(--primary)}
+.perm-item input[type=checkbox]:checked+span{color:var(--primary);font-weight:600}
+.perms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.radio-group{display:flex;gap:20px;padding:8px 0}
+.radio-group label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.section-sep{margin:28px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border);font-weight:700;font-size:13px;color:var(--text-muted)}
+#sfPasswordNote{font-size:12px;color:var(--text-muted);margin-top:4px;padding:6px 10px;background:var(--bg);border-radius:6px;display:none}
+</style>
+</head>
+<body data-page="system-users">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1 id="sysFormTitle">افزودن کاربر سیستم</h1>
+          <p>تعریف کاربر مدیریتی با نقش سیستمی و محدوده جغرافیایی</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-ghost" onclick="history.back()"><i data-lucide="arrow-right"></i>انصراف</button>
+          <button class="btn btn-primary" onclick="saveSysUserPage()"><i data-lucide="check"></i>ذخیره</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 32px">
+        <input type="hidden" id="sfId"/>
+
+        <!-- اطلاعات پایه -->
+        <div class="section-sep">اطلاعات پایه</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>نام کامل <span class="req">*</span></label>
+            <input id="sfFullName" placeholder="نام و نام خانوادگی"/>
+          </div>
+          <div class="field">
+            <label>نام کاربری <span class="req">*</span></label>
+            <input id="sfUsername" placeholder="username" dir="ltr"/>
+          </div>
+          <div class="field">
+            <label>موبایل <span class="req">*</span></label>
+            <input id="sfMobile" placeholder="09XXXXXXXXX" dir="ltr"/>
+          </div>
+          <div class="field">
+            <label>وضعیت</label>
+            <select id="sfStatus">
+              <option value="1">فعال</option>
+              <option value="0">غیرفعال</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>رمز عبور <span class="req">*</span></label>
+            <input type="password" id="sfPassword" placeholder="حداقل ۶ کاراکتر" dir="ltr"/>
+            <div id="sfPasswordNote">در صورت خالی گذاشتن، رمز عبور تغییر نمی‌کند</div>
+          </div>
+          <div class="field">
+            <label>تکرار رمز عبور</label>
+            <input type="password" id="sfPasswordConfirm" placeholder="تکرار رمز عبور" dir="ltr"/>
+          </div>
+        </div>
+
+        <!-- نقش‌ها -->
+        <div class="section-sep">نقش‌ها <span class="req">*</span></div>
+        <div class="perms-grid" id="sfRoleIds"></div>
+
+        <!-- محدوده -->
+        <div class="section-sep">نوع محدوده</div>
+        <div class="radio-group">
+          <label><input type="radio" name="sfLocType" value="1" class="ck" onchange="onSfLocTypeChange(1)" checked/> استان</label>
+          <label><input type="radio" name="sfLocType" value="2" class="ck" onchange="onSfLocTypeChange(2)"/> شهرستان</label>
+          <label><input type="radio" name="sfLocType" value="3" class="ck" onchange="onSfLocTypeChange(3)"/> بخش</label>
+        </div>
+
+        <div style="margin-top:16px">
+          <div style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:10px">محدوده‌های مجاز</div>
+          <div class="perms-grid" id="sfLocationIds"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · فرم کاربر سیستم</div>
+<script>window.DASHBOARD_PAGE = { active:'2-5', breadcrumb:['مدیریت کاربران','کاربران سیستم','فرم کاربر سیستم'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/users.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>اشخاص · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.av-circle{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;flex-shrink:0}
+.m-radio-row{display:flex;gap:20px;padding:10px 0}
+.m-radio-row label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)" aria-label="منو"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">اشخاص</div><div class="s">مدیریت کاربران</div></div>
+    <button class="m-iconbtn" data-toast="اعلان جدیدی ندارید"><i data-lucide="bell"></i></button>
+  </header>
+
+  <div class="m-subbar">
+    <div class="m-search">
+      <i data-lucide="search" class="si"></i>
+      <input id="mPersonSearch" placeholder="جستجو با نام یا موبایل…" oninput="mOnPersonSearch(this.value)"/>
+    </div>
+    <button class="m-fbtn" id="mPersonFilterBtn" onclick="mScreen('mPersonFilter',true)">
+      <i data-lucide="sliders-horizontal"></i>فیلتر<span class="count" id="mPersonFCount">0</span>
+    </button>
+  </div>
+
+  <div class="m-chips" id="mPersonChips"></div>
+
+  <div class="m-resultbar">
+    <span class="rc" id="mPersonCount"></span>
+  </div>
+
+  <div class="m-scroll"><div id="mPersonList"></div></div>
+
+  <button class="m-fab" onclick="mOpenPersonForm(null)"><i data-lucide="plus"></i>افزودن شخص</button>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Action sheet -->
+  <div class="m-sheet-wrap" id="mPersonAction"><div class="m-sheet-ov" onclick="mSheet('mPersonAction',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3 id="mPersonActionTitle" style="font-size:13px;font-weight:700">عملیات</h3><button class="x" onclick="mSheet('mPersonAction',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body">
+        <div class="m-opt" onclick="mPersonDo('edit')"><i data-lucide="pencil"></i>ویرایش شخص</div>
+        <div class="m-opt danger" onclick="mPersonDo('delete')"><i data-lucide="trash-2"></i>حذف شخص</div>
+      </div></div></div>
+
+  <!-- Filter overlay -->
+  <section class="m-filter" id="mPersonFilter">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mPersonFilter',false)"><i data-lucide="x"></i></button>
+      <h3>فیلتر اشخاص</h3>
+      <button class="clr" onclick="mClearPersonFilter()"><i data-lucide="eraser"></i>حذف</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px">
+      <div class="field" style="margin-bottom:16px">
+        <label>جنسیت</label>
+        <select id="mFilterPersonGender">
+          <option value="">همه</option>
+          <option value="1">مرد</option>
+          <option value="2">زن</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>آواتار</label>
+        <select id="mFilterPersonAvatar">
+          <option value="">همه</option>
+          <option value="1">دارد</option>
+          <option value="0">ندارد</option>
+        </select>
+      </div>
+    </div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mPersonFilter',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mApplyPersonFilter()"><i data-lucide="check"></i>اعمال فیلتر</button>
+    </div>
+  </section>
+
+  <!-- Person form overlay -->
+  <section class="m-filter" id="mPersonForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mPersonForm',false)"><i data-lucide="x"></i></button>
+      <h3 id="mPersonFormTitle">افزودن شخص</h3>
+      <button class="clr" style="color:var(--primary);background:none;border:none;font-size:13px;cursor:pointer" onclick="mSavePerson()">ذخیره</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px">
+      <input type="hidden" id="mPersonId"/>
+      <div class="field" style="margin-bottom:14px">
+        <label>نام <span class="req">*</span></label>
+        <input id="mPersonName" placeholder="نام"/>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>نام خانوادگی <span class="req">*</span></label>
+        <input id="mPersonFamily" placeholder="نام خانوادگی"/>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>نام پدر</label>
+        <input id="mPersonFather" placeholder="نام پدر"/>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>جنسیت</label>
+        <div class="m-radio-row">
+          <label><input type="radio" name="mPersonGender" value="1" checked/> مرد</label>
+          <label><input type="radio" name="mPersonGender" value="2"/> زن</label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>کد ملی</label>
+        <input id="mPersonNationalCode" placeholder="۱۰ رقم" maxlength="10" dir="ltr"/>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>تاریخ تولد</label>
+        <input id="mPersonBirthday" placeholder="۱۳۶۰/۰۱/۰۱"/>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>موبایل ۱ <span class="req">*</span></label>
+        <input id="mPersonMobile1" placeholder="09XXXXXXXXX" dir="ltr"/>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>موبایل ۲</label>
+        <input id="mPersonMobile2" placeholder="09XXXXXXXXX" dir="ltr"/>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>موبایل ۳</label>
+        <input id="mPersonMobile3" placeholder="09XXXXXXXXX" dir="ltr"/>
+      </div>
+      <div class="field">
+        <label>وضعیت</label>
+        <select id="mPersonStatus">
+          <option value="0">نامشخص</option>
+          <option value="1">فعال</option>
+          <option value="2">غیرفعال</option>
+          <option value="3">مسدود</option>
+        </select>
+      </div>
+    </div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mPersonForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSavePerson()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+</div>
+
+<script>window.DASHBOARD_PAGE = { active:'2-3', breadcrumb:['مدیریت کاربران','اشخاص'] };</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/users.js"></script>
+<script src="assets/m-users.js"></script>
+</body>
+</html>

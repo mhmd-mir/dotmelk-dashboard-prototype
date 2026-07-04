@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>دسترسی‌های نقش · مدیریت کاربران · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.perms-cat{margin-bottom:28px}
+.perms-cat-title{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--primary);padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:12px}
+.perms-cat-title i{width:16px;height:16px}
+.perms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.perm-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s;font-size:13px}
+.perm-item:hover{background:var(--primary-soft);border-color:var(--primary)}
+.perm-item input[type=checkbox]:checked+span{color:var(--primary);font-weight:600}
+</style>
+</head>
+<body data-page="roles">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>دسترسی‌های نقش: <span id="permsRoleName" style="color:var(--primary)"></span></h1>
+          <p>گروه: <span id="permsGroupName"></span></p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-ghost" onclick="history.back()"><i data-lucide="arrow-right"></i>انصراف</button>
+          <button class="btn btn-primary" onclick="savePermsPage()"><i data-lucide="check"></i>ذخیره دسترسی‌ها</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 32px">
+        <div style="display:flex;gap:8px;margin-bottom:24px">
+          <button class="btn btn-sm btn-soft" onclick="selectAllPermsPage()"><i data-lucide="check-square"></i>انتخاب همه</button>
+          <button class="btn btn-sm btn-soft" onclick="clearAllPermsPage()"><i data-lucide="square"></i>پاک کردن همه</button>
+        </div>
+        <div id="permsBody"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · دسترسی‌های نقش</div>
+<script>window.DASHBOARD_PAGE = { active:'2-2', breadcrumb:['مدیریت کاربران','نقش‌ها','دسترسی‌ها'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/users.js"></script>
+</body>
+</html>

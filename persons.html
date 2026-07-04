@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>اشخاص · مدیریت کاربران · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.av-circle{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;flex-shrink:0}
+.avatar-dropzone{border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.avatar-dropzone:hover{border-color:var(--primary);background:var(--primary-soft)}
+.avatar-dropzone i{width:32px;height:32px;margin-bottom:8px}
+#avatarPreview{display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.radio-group{display:flex;gap:16px;padding:10px 0}
+.radio-group label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body data-page="persons">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>اشخاص</h1>
+          <p>مدیریت اطلاعات هویتی اشخاص · هر کاربر به یک شخص متصل می‌شود</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="location.href='person-form.html'"><i data-lucide="plus"></i>افزودن شخص</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" id="personsSearchBox">
+          <i data-lucide="search" class="si"></i>
+          <input id="personsSearchInput" placeholder="جستجو با نام، کد ملی یا موبایل…"/>
+          <button class="clr" onclick="document.getElementById('personsSearchInput').value='';PERSONS_FILTER.search='';PG.persons.page=1;renderPersonsTable();document.getElementById('personsSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+        </div>
+        <button class="tool-btn" id="personFilterBtn" onclick="openPersonFilter()">
+          <i data-lucide="sliders-horizontal"></i>فیلترها
+          <span class="count hidden" id="personFilterCount">0</span>
+        </button>
+      </div>
+
+      <div class="chips-row" id="personsChips"></div>
+
+      <div class="table-wrap" id="personsTableWrap">
+        <div class="table-scroll">
+          <table class="dt">
+            <thead>
+              <tr>
+                <th style="width:48px">ردیف</th>
+                <th>نام کامل</th>
+                <th>جنسیت</th>
+                <th>کد ملی</th>
+                <th>موبایل</th>
+                <th>تاریخ ثبت</th>
+                <th>وضعیت</th>
+                <th style="width:100px">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="personsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="personsPagination"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== PERSON FILTER MODAL ========== -->
+<div class="modal-overlay" id="personFilterModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="sliders-horizontal"></i></div>
+      <h3>فیلتر اشخاص</h3>
+      <button class="modal-close" onclick="closeModal('personFilterModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>جنسیت</label>
+        <select id="filterGender">
+          <option value="">همه</option>
+          <option value="1">مرد</option>
+          <option value="2">زن</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>آواتار</label>
+        <select id="filterHasAvatar">
+          <option value="">همه</option>
+          <option value="1">دارد</option>
+          <option value="0">ندارد</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger-soft" onclick="clearPersonFilter();closeModal('personFilterModal')"><i data-lucide="eraser"></i>حذف فیلترها</button>
+      <div class="grow"></div>
+      <button class="btn btn-ghost" onclick="closeModal('personFilterModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="applyPersonFilter()"><i data-lucide="check"></i>اعمال فیلتر</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · اشخاص</div>
+<script>window.DASHBOARD_PAGE = { active:'2-3', breadcrumb:['مدیریت کاربران','اشخاص'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/users.js"></script>
+</body>
+</html>

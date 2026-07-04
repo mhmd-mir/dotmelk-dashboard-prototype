@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>مبلغ اشتراک · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.m-sub-tabs{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:12px;background:var(--bg)}
+.m-sub-tab{flex:1;padding:9px 0;font-size:13px;font-family:Vazirmatn,sans-serif;border:none;background:transparent;cursor:pointer;color:var(--text-muted);transition:all .15s}
+.m-sub-tab.active{background:var(--primary);color:#fff;font-weight:600}
+.m-price-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:0 12px 10px;display:flex;align-items:center;gap:12px}
+.m-price-label{font-size:13px;font-weight:500;color:var(--text);flex:1}
+.m-price-input-wrap{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.m-price-input{width:100px;padding:7px 10px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:Vazirmatn,sans-serif;text-align:center;background:var(--bg)}
+.m-price-input:focus{outline:none;border-color:var(--primary)}
+.m-price-unit{font-size:11px;color:var(--text-muted);white-space:nowrap}
+.m-months-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.m-month-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.m-month-label{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.m-month-input{width:70px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:15px;font-family:Vazirmatn,sans-serif;text-align:center;background:var(--bg)}
+.m-month-input:focus{outline:none;border-color:var(--primary)}
+.m-month-unit{font-size:11px;color:var(--text-muted);margin-top:4px}
+.m-save-bar{position:sticky;bottom:68px;padding:12px;background:var(--surface);border-top:1px solid var(--border);z-index:10}
+</style>
+</head>
+<body>
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">مبلغ اشتراک</div><div class="s">تنظیمات پایه</div></div>
+    <button class="m-iconbtn" data-toast="اعلان جدیدی ندارید"><i data-lucide="bell"></i></button>
+  </header>
+
+  <div class="m-sub-tabs">
+    <button class="m-sub-tab active" data-tab="base" onclick="mSwitchSubTab('base')">مبالغ پایه</button>
+    <button class="m-sub-tab" data-tab="months" onclick="mSwitchSubTab('months')">ضریب ماه‌ها</button>
+  </div>
+
+  <div class="m-scroll" style="padding-bottom:130px">
+    <div id="mSubBasePanel">
+      <div id="mSubBaseList"></div>
+    </div>
+    <div id="mSubMonthsPanel" style="display:none">
+      <div class="m-months-grid" id="mSubMonthsList"></div>
+    </div>
+  </div>
+
+  <div class="m-save-bar">
+    <button class="btn btn-primary" style="width:100%" onclick="mSaveSubPrices()"><i data-lucide="save"></i>ذخیره</button>
+  </div>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+</div>
+<script>window.DASHBOARD_PAGE={active:'3-6',breadcrumb:['تنظیمات پایه','مبلغ اشتراک']};</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/settings.js"></script>
+<script src="assets/m-settings.js"></script>
+</body>
+</html>

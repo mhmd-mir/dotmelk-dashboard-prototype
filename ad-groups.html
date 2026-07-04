@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>گروه‌بندی آگهی‌ها · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.tree-node{user-select:none}
+.tree-row{display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:8px;transition:background .12s;cursor:default}
+.tree-row:hover{background:var(--bg)}
+.tree-toggle{width:20px;height:20px;border:none;background:none;cursor:pointer;color:var(--text-muted);font-size:10px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:4px;flex-shrink:0}
+.tree-toggle:hover{background:var(--border);color:var(--text)}
+.tree-leaf-dot{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tree-leaf-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--border)}
+.tree-ico{width:15px;height:15px;flex-shrink:0;color:var(--text-muted)}
+.tree-name{font-size:14px;font-weight:500;flex:1}
+.tree-date{font-size:11px;font-family:monospace;margin-right:8px}
+.tree-actions{display:flex;gap:4px;opacity:0;transition:opacity .12s}
+.tree-row:hover .tree-actions{opacity:1}
+.tree-children{border-right:2px solid var(--border);margin-right:28px}
+/* depth levels */
+.tree-node>.tree-row>.tree-ico{color:var(--primary)}
+.tree-children>.tree-node>.tree-row>.tree-ico{color:#0891b2}
+.tree-children>.tree-node>.tree-children>.tree-node>.tree-row>.tree-ico{color:#16a34a}
+.add-root-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px dashed var(--primary);border-radius:8px;color:var(--primary);background:var(--primary-soft);cursor:pointer;font-size:13px;font-family:Vazirmatn,sans-serif;margin-bottom:16px;transition:all .15s}
+.add-root-btn:hover{background:var(--primary);color:#fff}
+.tree-legend{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--text-muted);margin-bottom:16px;flex-wrap:wrap}
+.tree-legend-item{display:flex;align-items:center;gap:6px}
+.tree-legend-dot{width:10px;height:10px;border-radius:3px}
+</style>
+</head>
+<body data-page="ad-groups">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>گروه‌بندی آگهی‌ها</h1>
+          <p>تعریف سلسله مراتب آگهی: نوع آگهی ← نوع کاربری ← نوع ملک</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openTreeAddModal('ad',0,0)"><i data-lucide="plus"></i>افزودن نوع آگهی</button>
+        </div>
+      </div>
+
+      <div class="tree-legend">
+        <div class="tree-legend-item"><div class="tree-legend-dot" style="background:var(--primary)"></div> نوع آگهی</div>
+        <div class="tree-legend-item"><div class="tree-legend-dot" style="background:#0891b2"></div> نوع کاربری</div>
+        <div class="tree-legend-item"><div class="tree-legend-dot" style="background:#16a34a"></div> نوع ملک</div>
+      </div>
+
+      <div class="card" style="padding:16px 20px">
+        <div id="adGroupsTree"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- shared tree modal -->
+<div class="modal-overlay" id="treeModal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head">
+      <h3 id="treeModalTitle">افزودن</h3>
+      <button class="modal-close" onclick="closeModal('treeModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="treeEntity"/>
+      <input type="hidden" id="treeParentId"/>
+      <input type="hidden" id="treeDepth"/>
+      <input type="hidden" id="treeId"/>
+      <div class="field">
+        <label>نام <span class="req">*</span></label>
+        <input id="treeTitle" placeholder="نام را وارد کنید"/>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('treeModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveTreeNode()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · گروه‌بندی آگهی‌ها</div>
+<script>window.DASHBOARD_PAGE = { active:'3-11', breadcrumb:['تنظیمات پایه','گروه‌بندی آگهی‌ها'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>

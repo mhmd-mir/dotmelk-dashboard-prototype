@@ -51,23 +51,7 @@ const M_FILTER=[
   ]},
 ];
 
-/* ---- shell: drawer + active states ---- */
-function mBuildDrawer(){
-  const wrap=document.getElementById('mDrawerNav');
-  wrap.innerHTML = SIDEBAR_MENU.map(m=>{
-    const active=m.index==='6';
-    const kids=m.children.map(c=>{
-      const a=c.index==='6-1';
-      const href=c.href||'#';
-      return `<a class="m-nav-child ${a?'active':''}" href="${href}" ${c.href?'':'data-soon="1"'}>${c.caption}${c.badge?`<span class="cbadge">${c.badge}</span>`:''}</a>`;
-    }).join('');
-    return `<div class="m-nav-group ${active?'open active-group':''}">
-      <button class="m-nav-parent" onclick="this.closest('.m-nav-group').classList.toggle('open')">
-        <i class="ico" data-lucide="${m.icon}"></i><span class="label">${m.caption}</span><i class="chev" data-lucide="chevron-down"></i></button>
-      <div class="m-nav-children">${kids}</div></div>`;
-  }).join('');
-  lucide.createIcons();
-}
+/* ---- shell: drawer open/close (drawer HTML itself is built globally by dashboard.js:buildMobileDrawer) ---- */
 function mDrawer(open){ document.getElementById('mDrawer').classList.toggle('open',open); document.getElementById('mDrawerOv').classList.toggle('open',open); }
 
 /* ---- list render ---- */
@@ -229,7 +213,7 @@ function mSheet(id,open){ document.getElementById(id).classList.toggle('open',op
 
 document.addEventListener('DOMContentLoaded',()=>{
   if(!document.getElementById('mList')) return;
-  mBuildDrawer(); mBuildFilter(); mRenderList();
+  mBuildFilter(); mRenderList();
   document.getElementById('mSearchInput').addEventListener('input',e=>mOnSearch(e.target.value));
   lucide.createIcons();
 });

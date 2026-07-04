@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>فرم شخص · مدیریت کاربران · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.av-circle{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;flex-shrink:0}
+.avatar-dropzone{border:2px dashed var(--border);border-radius:12px;padding:18px 16px;text-align:center;cursor:pointer;color:var(--text-muted);transition:all .2s;flex:1}
+.avatar-dropzone:hover{border-color:var(--primary);background:var(--primary-soft)}
+.avatar-dropzone i{width:26px;height:26px;margin-bottom:6px}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.radio-group{display:flex;gap:20px;padding:8px 0}
+.radio-group label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.section-sep{margin:24px 0 20px;padding-bottom:8px;border-bottom:1px solid var(--border);font-weight:700;font-size:13px;color:var(--text-muted)}
+</style>
+</head>
+<body data-page="persons">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1 id="personFormTitle">افزودن شخص</h1>
+          <p>ثبت اطلاعات هویتی شخص · موبایل اصلی الزامی است</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-ghost" onclick="history.back()"><i data-lucide="arrow-right"></i>انصراف</button>
+          <button class="btn btn-primary" onclick="savePersonPage()"><i data-lucide="check"></i>ذخیره</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 32px">
+        <input type="hidden" id="pfId"/>
+
+        <!-- آواتار -->
+        <div class="section-sep">آواتار</div>
+        <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px">
+          <div id="pfAvatarPreview"></div>
+          <div class="avatar-dropzone" onclick="toast('آپلود آواتار در نسخه دمو غیرفعال است')">
+            <i data-lucide="upload-cloud"></i>
+            <div style="font-size:13px;font-weight:600">انتخاب آواتار</div>
+            <div style="font-size:12px">کلیک کنید یا فایل را اینجا رها کنید</div>
+          </div>
+        </div>
+
+        <!-- اطلاعات هویتی -->
+        <div class="section-sep">اطلاعات هویتی</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>نام <span class="req">*</span></label>
+            <input id="pfName" placeholder="نام"/>
+          </div>
+          <div class="field">
+            <label>نام خانوادگی <span class="req">*</span></label>
+            <input id="pfFamily" placeholder="نام خانوادگی"/>
+          </div>
+          <div class="field">
+            <label>نام پدر</label>
+            <input id="pfFather" placeholder="نام پدر"/>
+          </div>
+          <div class="field">
+            <label>کد ملی</label>
+            <input id="pfNationalCode" placeholder="۱۰ رقم" maxlength="10" dir="ltr"/>
+          </div>
+          <div class="field">
+            <label>تاریخ تولد</label>
+            <input id="pfBirthday" placeholder="۱۳۶۰/۰۱/۰۱"/>
+          </div>
+          <div class="field">
+            <label>وضعیت</label>
+            <select id="pfStatus">
+              <option value="0">نامشخص</option>
+              <option value="1" selected>فعال</option>
+              <option value="2">غیرفعال</option>
+              <option value="3">مسدود</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label>جنسیت</label>
+            <div class="radio-group">
+              <label><input type="radio" name="pfGender" value="1" class="ck" checked/> مرد</label>
+              <label><input type="radio" name="pfGender" value="2" class="ck"/> زن</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- شماره‌های تماس -->
+        <div class="section-sep">شماره‌های تماس</div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>موبایل ۱ <span class="req">*</span></label>
+            <input id="pfMobile1" placeholder="09XXXXXXXXX" dir="ltr"/>
+          </div>
+          <div class="field">
+            <label>موبایل ۲</label>
+            <input id="pfMobile2" placeholder="09XXXXXXXXX" dir="ltr"/>
+          </div>
+          <div class="field">
+            <label>موبایل ۳</label>
+            <input id="pfMobile3" placeholder="09XXXXXXXXX" dir="ltr"/>
+            <div class="hint">شماره‌های اضافی برای تماس</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · فرم شخص</div>
+<script>window.DASHBOARD_PAGE = { active:'2-3', breadcrumb:['مدیریت کاربران','اشخاص','فرم شخص'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/users.js"></script>
+</body>
+</html>

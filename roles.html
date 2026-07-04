@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>نقش‌ها · مدیریت کاربران · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.av-circle{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;flex-shrink:0}
+.perms-cat{margin-bottom:20px}
+.perms-cat-title{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--primary);padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:10px}
+.perms-cat-title i{width:16px;height:16px}
+.perms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.perm-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s;font-size:13px}
+.perm-item:hover{background:var(--primary-soft);border-color:var(--primary)}
+.perm-item input[type=checkbox]:checked + span{color:var(--primary);font-weight:600}
+.perms-actions{display:flex;gap:8px;margin-bottom:16px}
+</style>
+</head>
+<body data-page="roles">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>نقش‌ها</h1>
+          <p>تعریف نقش‌های کاربری و اختصاص دسترسی‌ها به هر نقش</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openRoleModal(null)"><i data-lucide="plus"></i>افزودن نقش</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" id="rolesSearchBox">
+          <i data-lucide="search" class="si"></i>
+          <input id="rolesSearchInput" placeholder="جستجو در نقش‌ها…"/>
+          <button class="clr" onclick="document.getElementById('rolesSearchInput').value='';rolesSearch='';renderRolesTable();document.getElementById('rolesSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+        </div>
+        <select id="rolesGroupFilter" class="groups-dropdown" style="min-width:160px;padding:0 12px;height:36px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-family:inherit;font-size:13px">
+          <option value="">همه گروه‌ها</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="dt">
+            <thead>
+              <tr>
+                <th style="width:56px">ردیف</th>
+                <th>نام فارسی</th>
+                <th>نام انگلیسی</th>
+                <th>گروه</th>
+                <th style="width:160px">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="rolesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== ROLE MODAL ========== -->
+<div class="modal-overlay" id="roleModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="mh-ico"><i data-lucide="shield"></i></div>
+      <h3 id="roleModalTitle">افزودن نقش</h3>
+      <button class="modal-close" onclick="closeModal('roleModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="roleId"/>
+      <div class="field">
+        <label>نام فارسی <span class="req">*</span></label>
+        <input id="rolePersianName" placeholder="مثلاً: مدیر ارشد"/>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>نام انگلیسی <span class="req">*</span></label>
+        <input id="roleName" placeholder="مثلاً: super_admin" dir="ltr"/>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>گروه <span class="req">*</span></label>
+        <select id="roleGroupId"></select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="grow"></div>
+      <button class="btn btn-ghost" onclick="closeModal('roleModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveRole()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · نقش‌ها</div>
+<script>window.DASHBOARD_PAGE = { active:'2-2', breadcrumb:['مدیریت کاربران','نقش‌ها'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/users.js"></script>
+</body>
+</html>

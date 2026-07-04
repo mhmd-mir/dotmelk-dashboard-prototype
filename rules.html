@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>قوانین و مقررات · پنل داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>قوانین و مقررات</h1>
+          <p>متن قوانین و مقررات استفاده از سامانه داتملک که برای همه کاربران نمایش داده می‌شود</p>
+        </div>
+      </div>
+
+      <div id="editorRoot"></div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · قوانین و مقررات</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-4', breadcrumb:['محتوای عمومی','قوانین و مقررات'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/general-content.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>initContentEditor({key:'rules',hint:'متن قوانین و مقررات را وارد کنید…'}));</script>
+</body>
+</html>

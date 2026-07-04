@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>نقش‌ها · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.m-perm-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
+.m-perm-item:last-child{border-bottom:none}
+.m-perm-cat{font-weight:700;font-size:12px;color:var(--primary);padding:12px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)" aria-label="منو"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">نقش‌ها</div><div class="s">مدیریت کاربران</div></div>
+    <button class="m-iconbtn" data-toast="اعلان جدیدی ندارید"><i data-lucide="bell"></i></button>
+  </header>
+
+  <div class="m-subbar">
+    <div class="m-search">
+      <i data-lucide="search" class="si"></i>
+      <input id="mRoleSearch" placeholder="جستجو در نقش‌ها…" oninput="mFilterRoles(this.value)"/>
+    </div>
+  </div>
+
+  <div class="m-scroll"><div id="mRoleList"></div></div>
+
+  <button class="m-fab" onclick="mOpenRoleForm(null)"><i data-lucide="plus"></i>افزودن نقش</button>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Action sheet -->
+  <div class="m-sheet-wrap" id="mRoleAction"><div class="m-sheet-ov" onclick="mSheet('mRoleAction',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3 id="mRoleActionTitle" style="font-size:13px;font-weight:700">عملیات</h3><button class="x" onclick="mSheet('mRoleAction',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body">
+        <div class="m-opt" onclick="mRoleDo('perms')"><i data-lucide="shield-check"></i>مدیریت دسترسی‌ها</div>
+        <div class="m-opt" onclick="mRoleDo('edit')"><i data-lucide="pencil"></i>ویرایش نقش</div>
+        <div class="m-opt danger" onclick="mRoleDo('delete')"><i data-lucide="trash-2"></i>حذف نقش</div>
+      </div></div></div>
+
+  <!-- Form overlay: add/edit role -->
+  <section class="m-filter" id="mRoleForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mRoleForm',false)"><i data-lucide="x"></i></button>
+      <h3 id="mRoleFormTitle">افزودن نقش</h3>
+      <button class="clr" style="color:var(--primary);background:none;border:none;font-size:13px;cursor:pointer" onclick="mSaveRole()">ذخیره</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px">
+      <input type="hidden" id="mRoleId"/>
+      <div class="field" style="margin-bottom:16px">
+        <label>نام فارسی <span class="req">*</span></label>
+        <input id="mRolePersianName" placeholder="مثلاً: مشاور املاک"/>
+      </div>
+      <div class="field" style="margin-bottom:16px">
+        <label>نام انگلیسی <span class="req">*</span></label>
+        <input id="mRoleName" placeholder="مثلاً: agent" dir="ltr"/>
+      </div>
+      <div class="field">
+        <label>گروه <span class="req">*</span></label>
+        <select id="mRoleGroupId"></select>
+      </div>
+    </div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mRoleForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSaveRole()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+  <!-- Permissions overlay -->
+  <section class="m-filter" id="mPermsForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mPermsForm',false)"><i data-lucide="x"></i></button>
+      <h3>دسترسی‌های <span id="mPermsRoleName" style="color:var(--primary)"></span></h3>
+      <button class="clr" style="color:var(--primary);background:none;border:none;font-size:13px;cursor:pointer" onclick="mSavePerms()">ذخیره</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px" id="mPermsBody"></div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mPermsForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSavePerms()"><i data-lucide="check"></i>ذخیره دسترسی‌ها</button>
+    </div>
+  </section>
+
+</div>
+
+<script>window.DASHBOARD_PAGE = { active:'2-2', breadcrumb:['مدیریت کاربران','نقش‌ها'] };</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/users.js"></script>
+<script src="assets/m-users.js"></script>
+</body>
+</html>

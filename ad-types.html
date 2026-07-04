@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>نوع آگهی · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="ad-types">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>انواع آگهی</h1>
+          <p>تعریف دسته‌های کلی آگهی‌های ثبت‌شده در سامانه</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openAdTypeModal()"><i data-lucide="plus"></i>افزودن نوع</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="search-box" id="atSearchBox2">
+            <i data-lucide="search"></i>
+            <input type="text" id="atSearchInput2" placeholder="جستجو در انواع آگهی..."/>
+            <button class="clear-btn" onclick="atSearch2='';document.getElementById('atSearchInput2').value='';renderAdTypesTable();document.getElementById('atSearchBox2').classList.remove('has-val')"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th style="width:48px">ردیف</th>
+                  <th>نوع آگهی</th>
+                  <th>تاریخ ایجاد</th>
+                  <th style="width:100px">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="adTypesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- modal -->
+<div class="modal-overlay" id="adTypeModal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head">
+      <h3 id="atModalTitle">افزودن نوع آگهی</h3>
+      <button class="modal-close" onclick="closeModal('adTypeModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="atId"/>
+      <div class="field">
+        <label>نوع آگهی <span class="req">*</span></label>
+        <input id="atTitle" placeholder="مثال: فروش"/>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('adTypeModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveAdType()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · نوع آگهی</div>
+<script>window.DASHBOARD_PAGE = { active:'3-8', breadcrumb:['تنظیمات پایه','نوع آگهی'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>

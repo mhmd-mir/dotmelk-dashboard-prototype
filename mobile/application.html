@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>اشتراک‌گذاری اپ · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">اشتراک‌گذاری اپ</div><div class="s">مدیریت نسخه‌ها</div></div>
+    <button class="m-iconbtn" onclick="mOpenVerFormNew()" title="نسخه جدید"><i data-lucide="plus"></i></button>
+  </header>
+
+  <div class="m-resultbar" style="padding-top:12px">
+    <span class="rc" style="padding-right:2px">نسخه‌های اپلیکیشن</span>
+  </div>
+
+  <div class="m-scroll"><div id="mVerList" style="padding-bottom:4px"></div></div>
+
+  <button class="m-fab" onclick="mOpenVerFormNew()"><i data-lucide="plus"></i>ثبت نسخه جدید</button>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <!-- Drawer -->
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Actions sheet -->
+  <div class="m-sheet-wrap" id="mVerSheet">
+    <div class="m-sheet-ov" onclick="mSheet('mVerSheet',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3>عملیات</h3><button class="x" onclick="mSheet('mVerSheet',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body">
+        <div class="m-opt" id="mVerActEdit"><i data-lucide="pencil"></i>ویرایش نسخه</div>
+        <div class="m-opt danger" id="mVerActDel"><i data-lucide="trash-2"></i>حذف نسخه</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Links sheet (view-only) -->
+  <div class="m-sheet-wrap" id="mVerLinkSheet">
+    <div class="m-sheet-ov" onclick="mSheet('mVerLinkSheet',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head">
+        <h3 id="mVerLinkTitle">لینک‌های دانلود</h3>
+        <button class="x" onclick="mSheet('mVerLinkSheet',false)"><i data-lucide="x"></i></button>
+      </div>
+      <div class="m-sheet-body" id="mVerLinkBody"></div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Version form -->
+  <section class="m-form-overlay" id="mVerForm">
+    <div class="m-fo-head">
+      <button class="m-iconbtn" onclick="mScreen('mVerForm',false)"><i data-lucide="x"></i></button>
+      <h3 id="mVerFormTitle">ثبت نسخه جدید</h3>
+    </div>
+    <div class="m-fo-body">
+      <div class="field"><label>نام نسخه</label><input id="mVerFName" placeholder="مثلاً 2.4.0" style="direction:ltr;text-align:left"/></div>
+      <div class="field"><label>شماره نسخه <span class="req">*</span></label><input id="mVerFNum" type="number" placeholder="مثلاً 42" style="direction:ltr;text-align:left"/></div>
+      <div class="field"><label>پلتفرم <span class="req">*</span></label>
+        <select id="mVerFPlat"><option value="">انتخاب کنید…</option>
+          <option value="web">وب</option><option value="android">اندروید</option>
+          <option value="ios">iOS</option><option value="desktop">دسکتاپ</option>
+        </select>
+      </div>
+      <div class="field"><label>اجباری بودن آپدیت</label>
+        <select id="mVerFForce"><option value="">انتخاب کنید…</option>
+          <option value="1">بله (اجباری)</option><option value="0">خیر (اختیاری)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center">لینک‌های مارکت
+          <button class="btn btn-sm btn-soft" style="margin-inline-start:auto" onclick="mOpenLinkForm()"><i data-lucide="plus"></i>افزودن</button>
+        </label>
+        <div id="mVerFLinks"></div>
+      </div>
+    </div>
+    <div class="m-fo-foot">
+      <button class="btn btn-outline" onclick="mScreen('mVerForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSaveVer()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+  <!-- Add Link sub-form (stacked) -->
+  <section class="m-form-overlay m-form-overlay2" id="mLinkForm">
+    <div class="m-fo-head">
+      <button class="m-iconbtn" onclick="mScreen('mLinkForm',false)"><i data-lucide="arrow-right"></i></button>
+      <h3>افزودن لینک مارکت</h3>
+    </div>
+    <div class="m-fo-body">
+      <div class="field"><label>مارکت <span class="req">*</span></label>
+        <select id="mLinkFStore"><option value="">انتخاب کنید…</option>
+          <option value="1">گوگل پلی</option><option value="2">بازار</option><option value="3">مایکت</option>
+          <option value="4">اپ استور</option><option value="5">سیبچه</option><option value="6">سیب اپ</option>
+          <option value="7">اناردونی</option><option value="8">مایکروسافت اپ استور</option>
+        </select>
+      </div>
+      <div class="field"><label>لینک <span class="req">*</span></label><input id="mLinkFUrl" placeholder="https://…" style="direction:ltr;text-align:left"/></div>
+    </div>
+    <div class="m-fo-foot">
+      <button class="btn btn-outline" onclick="mScreen('mLinkForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mConfirmLink()"><i data-lucide="check"></i>افزودن</button>
+    </div>
+  </section>
+
+</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-1', breadcrumb:['محتوای عمومی','اشتراک‌گذاری اپ'] };</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/general-content.js"></script>
+<script src="assets/m-general-content.js"></script>
+<script>document.addEventListener('DOMContentLoaded', mRenderVersions);</script>
+</body>
+</html>

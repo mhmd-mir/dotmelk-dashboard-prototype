@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>کاربران · موبایل · داتملک</title>
+<link rel="stylesheet" href="../assets/dashboard.css"/>
+<link rel="stylesheet" href="assets/mobile.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+.av-circle{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;flex-shrink:0}
+.m-dev-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.m-dev-row:last-child{border-bottom:none}
+.m-dev-ico{width:32px;height:32px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="m-app" id="mApp">
+
+  <header class="m-appbar">
+    <button class="m-iconbtn" onclick="mDrawer(true)" aria-label="منو"><i data-lucide="menu"></i></button>
+    <div class="m-title"><div class="t">کاربران</div><div class="s">مدیریت کاربران</div></div>
+    <button class="m-iconbtn" data-toast="اعلان جدیدی ندارید"><i data-lucide="bell"></i></button>
+  </header>
+
+  <div class="m-subbar">
+    <div class="m-search">
+      <i data-lucide="search" class="si"></i>
+      <input id="mUserSearch" placeholder="جستجو با نام یا موبایل…" oninput="mOnUserSearch(this.value)"/>
+    </div>
+  </div>
+
+  <div class="m-resultbar">
+    <span class="rc" id="mUserCount"></span>
+  </div>
+
+  <div class="m-scroll"><div id="mUserList"></div></div>
+
+  <button class="m-fab" onclick="mScreen('mUserAddForm',true)"><i data-lucide="plus"></i>افزودن کاربر</button>
+
+  <nav class="m-bottomnav">
+    <a href="advertises.html"><i data-lucide="megaphone"></i>آگهی‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="clipboard-check"></i>درخواست‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="building-2"></i>آژانس‌ها</a>
+    <a href="#" data-soon="1"><i data-lucide="store"></i>مشاغل</a>
+    <a href="#" onclick="event.preventDefault();mDrawer(true)"><i data-lucide="menu"></i>بیشتر</a>
+  </nav>
+
+  <div class="m-overlay" id="mDrawerOv" onclick="mDrawer(false)"></div>
+  <aside class="m-drawer" id="mDrawer">
+    <div class="m-drawer-head">
+      <div class="logo-mark"><i data-lucide="layout-grid"></i></div>
+      <div><div class="dh-t">داتملک</div><div class="dh-s">پنل مدیریت</div></div>
+      <button class="close" onclick="mDrawer(false)"><i data-lucide="x"></i></button>
+    </div>
+    <div class="m-drawer-user">
+      <div class="avatar">م.ر</div>
+      <div><div class="un">مهراد رستمی</div><div class="ur">مدیر سامانه</div></div>
+    </div>
+    <div class="m-drawer-scroll" id="mDrawerNav"></div>
+    <div class="m-drawer-foot">
+      <button class="m-nav-parent" data-toast="خروج از حساب" style="color:var(--danger)"><i class="ico" data-lucide="log-out" style="color:var(--danger)"></i><span class="label">خروج از حساب</span></button>
+    </div>
+  </aside>
+
+  <!-- Action sheet -->
+  <div class="m-sheet-wrap" id="mUserAction"><div class="m-sheet-ov" onclick="mSheet('mUserAction',false)"></div>
+    <div class="m-sheet"><div class="grab"></div>
+      <div class="m-sheet-head"><h3 id="mUserActionTitle" style="font-size:13px;font-weight:700">عملیات</h3><button class="x" onclick="mSheet('mUserAction',false)"><i data-lucide="x"></i></button></div>
+      <div class="m-sheet-body">
+        <div class="m-opt" onclick="mUserDo('devices')"><i data-lucide="smartphone"></i>دستگاه‌های کاربر</div>
+        <div class="m-opt" onclick="mUserDo('edit')"><i data-lucide="pencil"></i>ویرایش (maxMobile)</div>
+        <div class="m-opt danger" onclick="mUserDo('delete')"><i data-lucide="trash-2"></i>حذف کاربر</div>
+      </div></div></div>
+
+  <!-- Add user form -->
+  <section class="m-filter" id="mUserAddForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mUserAddForm',false)"><i data-lucide="x"></i></button>
+      <h3>افزودن کاربر</h3>
+      <button class="clr" style="color:var(--primary);background:none;border:none;font-size:13px;cursor:pointer" onclick="mSaveUser()">ذخیره</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px">
+      <div class="field" style="margin-bottom:16px">
+        <label>شخص <span class="req">*</span></label>
+        <select id="mAddUserPersonSel"></select>
+      </div>
+      <div class="field">
+        <label>نقش <span class="req">*</span></label>
+        <select id="mAddUserRoleSel"></select>
+      </div>
+    </div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mUserAddForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mSaveUser()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+  <!-- Edit user form (maxMobile only) -->
+  <section class="m-filter" id="mUserEditForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mUserEditForm',false)"><i data-lucide="x"></i></button>
+      <h3>ویرایش کاربر</h3>
+      <button class="clr" style="color:var(--primary);background:none;border:none;font-size:13px;cursor:pointer" onclick="mDoEditUser()">ذخیره</button>
+    </div>
+    <div class="m-filter-body" style="padding:16px">
+      <input type="hidden" id="mEditUserId"/>
+      <div style="font-weight:700;font-size:16px;margin-bottom:16px" id="mEditUserName"></div>
+      <div class="field">
+        <label>حداکثر دستگاه مجاز (maxMobile)</label>
+        <input type="number" id="mEditUserMaxMobile" min="1" max="10"/>
+      </div>
+    </div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mUserEditForm',false)">انصراف</button>
+      <button class="btn btn-primary" onclick="mDoEditUser()"><i data-lucide="check"></i>ذخیره</button>
+    </div>
+  </section>
+
+  <!-- Devices overlay -->
+  <section class="m-filter" id="mDevicesForm">
+    <div class="m-filter-head">
+      <button class="x" onclick="mScreen('mDevicesForm',false)"><i data-lucide="x"></i></button>
+      <h3>دستگاه‌های <span id="mDevicesUserName" style="color:var(--primary)"></span></h3>
+      <div></div>
+    </div>
+    <div class="m-filter-body" style="padding:16px" id="mDevicesBody"></div>
+    <div class="m-filter-foot">
+      <button class="btn btn-outline" onclick="mScreen('mDevicesForm',false)">بستن</button>
+    </div>
+  </section>
+
+</div>
+
+<script>window.DASHBOARD_PAGE = { active:'2-4', breadcrumb:['مدیریت کاربران','کاربران'] };</script>
+<script src="../assets/dashboard.js?v=3"></script>
+<script src="../assets/users.js"></script>
+<script src="assets/m-users.js"></script>
+</body>
+</html>

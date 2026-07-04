@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>توضیحات عمومی آگهی‌ها · پنل داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>توضیحات عمومی آگهی‌ها</h1>
+          <p>متنی که در صفحه آگهی‌ها برای معرفی و راهنمایی کاربران عمومی نمایش داده می‌شود</p>
+        </div>
+      </div>
+
+      <div id="editorRoot"></div>
+
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · توضیحات عمومی آگهی‌ها</div>
+
+<script>window.DASHBOARD_PAGE = { active:'1-2', breadcrumb:['محتوای عمومی','توضیحات عمومی آگهی‌ها'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/general-content.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>initContentEditor({key:'adsDesc',hint:'متن توضیحات عمومی آگهی‌ها را وارد کنید…'}));</script>
+</body>
+</html>

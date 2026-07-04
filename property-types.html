@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>نوع ملک · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="property-types">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>انواع ملک</h1>
+          <p>تعریف انواع ملک قابل ثبت در سامانه و اولویت نمایش</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openPropTypeModal()"><i data-lucide="plus"></i>افزودن نوع</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="search-box" id="ptSearchBox">
+            <i data-lucide="search"></i>
+            <input type="text" id="ptSearchInput" placeholder="جستجو در انواع ملک..."/>
+            <button class="clear-btn" onclick="ptSearch='';document.getElementById('ptSearchInput').value='';renderPropTypesTable();document.getElementById('ptSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th style="width:48px">ردیف</th>
+                  <th>نوع ملک</th>
+                  <th style="width:80px">اولویت</th>
+                  <th>تاریخ ایجاد</th>
+                  <th style="width:100px">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="propTypesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- modal -->
+<div class="modal-overlay" id="propTypeModal">
+  <div class="modal" style="width:420px">
+    <div class="modal-head">
+      <h3 id="ptModalTitle">افزودن نوع ملک</h3>
+      <button class="modal-close" onclick="closeModal('propTypeModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ptId"/>
+      <div class="field">
+        <label>نوع ملک <span class="req">*</span></label>
+        <input id="ptTitle" placeholder="مثال: آپارتمان"/>
+      </div>
+      <div class="field">
+        <label>اولویت نمایش</label>
+        <input id="ptPriority" type="number" placeholder="۱" min="1"/>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('propTypeModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="savePropType()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · نوع ملک</div>
+<script>window.DASHBOARD_PAGE = { active:'3-10', breadcrumb:['تنظیمات پایه','نوع ملک'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>

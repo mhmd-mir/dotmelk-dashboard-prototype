@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>گروه‌های صنفی · تنظیمات پایه · داتملک</title>
+<link rel="stylesheet" href="assets/dashboard.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="guilds">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="page-head">
+        <div>
+          <h1>گروه‌های صنفی</h1>
+          <p>تعریف اصناف مرتبط با ملک برای ارزیابی و کارشناسی</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-primary" onclick="openGuildModal()"><i data-lucide="plus"></i>افزودن گروه</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="search-box" id="guildSearchBox">
+            <i data-lucide="search"></i>
+            <input type="text" id="guildSearchInput" placeholder="جستجو در گروه‌های صنفی..."/>
+            <button class="clear-btn" onclick="guildSearch='';document.getElementById('guildSearchInput').value='';renderGuildsTable();document.getElementById('guildSearchBox').classList.remove('has-val')"><i data-lucide="x"></i></button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="dt">
+              <thead>
+                <tr>
+                  <th style="width:48px">ردیف</th>
+                  <th>نام گروه صنفی</th>
+                  <th>قیمت پایه</th>
+                  <th style="width:90px">ضریب</th>
+                  <th style="width:120px">نمایش در ارزیابی</th>
+                  <th>تاریخ ایجاد</th>
+                  <th style="width:100px">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="guildsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- modal (5 fields → modal چون ۵ فیلد داریم) -->
+<div class="modal-overlay" id="guildModal">
+  <div class="modal" style="width:480px">
+    <div class="modal-head">
+      <h3 id="guildModalTitle">افزودن گروه صنفی</h3>
+      <button class="modal-close" onclick="closeModal('guildModal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="guildId"/>
+      <div class="field">
+        <label>نام گروه صنفی <span class="req">*</span></label>
+        <input id="guildTitle" placeholder="مثال: دفتر مسکونی"/>
+      </div>
+      <div class="field">
+        <label>قیمت پایه (تومان)</label>
+        <input id="guildPrice" type="number" placeholder="مثال: 15000000" dir="ltr"/>
+      </div>
+      <div class="field">
+        <label>ضریب ارزیابی</label>
+        <input id="guildCoefficient" type="number" step="0.1" placeholder="۱.۰" dir="ltr"/>
+      </div>
+      <div class="field">
+        <label>نمایش در ارزیابی</label>
+        <select id="guildShowInRating">
+          <option value="1">بله</option>
+          <option value="0">خیر</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('guildModal')">انصراف</button>
+      <button class="btn btn-primary" onclick="saveGuild()">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div class="prototype-ribbon">داتملک · پنل مدیریت · گروه‌های صنفی</div>
+<script>window.DASHBOARD_PAGE = { active:'3-4', breadcrumb:['تنظیمات پایه','گروه‌های صنفی'] };</script>
+<script src="assets/dashboard.js?v=3"></script>
+<script src="assets/settings.js"></script>
+</body>
+</html>
